@@ -1,4 +1,4 @@
-/* "Play demo": walks through every screen for a non-technical viewer, about 2 minutes, for screen recording.
+/* "Play demo": walks through every screen for a non-technical viewer, about 2 minutes (measured 2:10), for screen recording.
    Each moment has one plain caption and a spotlight on the part of the screen the caption talks about. Esc stops it. */
 (function () {
   const A = () => window.AigisApp;
@@ -30,7 +30,7 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("is-demo")) stop(); });
   }
 
-  const HOLD = 0.8; // one knob for the pace of every captioned moment
+  const HOLD = 0.7; // one knob for the pace of every captioned moment
   const wait = (ms, id) => new Promise((res, rej) => setTimeout(() => (id === run ? res() : rej("stopped")), ms));
 
   function caption(t, n) {
@@ -148,7 +148,7 @@
     await wait(1200, id);
     await show("#rule-R6 .drafts", "This sentence can be read two ways. AIGIS shows both, and a person picks the right one.", 5800, id, { offset: 230, cursor: false });
     await click('[data-pick="0"]', id);
-    await wait(1600, id);
+    await wait(1100, id);
     spot(null);
     window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
     await wait(800, id);
