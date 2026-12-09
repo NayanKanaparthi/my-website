@@ -19,6 +19,10 @@ export interface Post {
 }
 
 const postsDirectory = path.join(process.cwd(), 'content/posts')
+// Development only: posts mirrored from the live site by scripts/mirror-live-posts.py,
+// so local previews show real writing without Redis credentials. Never read in production.
+const mirrorDirectory =
+  process.env.NODE_ENV === 'development' ? path.join(process.cwd(), '.context/posts-mirror') : null
 const isProduction = process.env.VERCEL === '1' || process.env.NODE_ENV === 'production'
 
 // Lazy initialization of Upstash Redis (same pattern as content.ts)
@@ -81,6 +85,12 @@ export async function getPostSlugs(): Promise<string[]> {
     }
   }
 
+  if (mirrorDirectory && fs.existsSync(mirrorDirectory)) {
+    fs.readdirSync(mirrorDirectory)
+      .filter((file: string) => file.endsWith('.md'))
+      .forEach((file: string) => slugs.add(file.replace(/\.md$/, '')))
+  }
+
   // In production, also get slugs from Redis (posts created after deployment)
   if (isProduction) {
     const redisClient = getRedisClient()
@@ -105,7 +115,10 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     let fileContents: string | null = null
 
     // Try filesystem first (for posts committed to repo)
-    const fullPath = path.join(postsDirectory, `${slug}.md`)
+    let fullPath = path.join(postsDirectory, `${slug}.md`)
+    if (!fs.existsSync(fullPath) && mirrorDirectory) {
+      fullPath = path.join(mirrorDirectory, `${slug}.md`)
+    }
     if (fs.existsSync(fullPath)) {
       try {
         fileContents = fs.readFileSync(fullPath, 'utf8')

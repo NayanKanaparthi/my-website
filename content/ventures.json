@@ -1,22 +1,22 @@
 [
   {
     "title": "AIGIS",
-    "description": "6,000+ downloads on npm and PyPI. An open-source AI governance CLI: one command compiles a plain-English project description into a deterministic governance brief mapped against NIST AI RMF, OWASP Top 10 for LLMs, and ISO/IEC 42001, with byte-identical output and overclaim detection. Built for the coding-agent era: governance content structured for AI agents first, humans second.",
-    "status": "Active",
+    "description": "10,000+ downloads on npm and PyPI. An open-source CLI that gives AI coding agents step-by-step security and compliance procedures mapped to NIST AI RMF, OWASP Top 10 for LLMs, ISO/IEC 42001, the EU AI Act and MITRE ATLAS, then checks the result. v3 adds offline MITRE ATLAS threat modeling that the agent runs on its own; v3.1 adds Codex support.",
+    "status": "Open source",
     "year": "2026",
     "link": "https://github.com/NayanKanaparthi/aigis"
   },
   {
     "title": "Tokenomics",
-    "description": "~90% LLM API cost reduction ($0.218 to $0.014 across a 50-query benchmark) with quality preserved. Tokenomics is a token-aware optimization layer between your application and LLM providers: it decides, per query, whether to answer from cache, compress the prompt, or route to the cheapest capable model. Savings attribution: UCB bandit routing ~75%, semantic caching ~22%, prompt compression ~3%.",
-    "status": "Active",
+    "description": "~90% lower LLM API cost than an all-GPT-4o baseline ($0.218 to $0.014 across a 50-query benchmark). Tokenomics is a token-aware optimization layer between an application and LLM providers: it decides, per query, whether to answer from cache, compress the prompt, or route to the cheapest capable model. Savings attribution: UCB bandit routing ~75%, semantic caching ~22%, prompt compression ~3%. A research prototype; quality was checked only with a length proxy.",
+    "status": "Research prototype",
     "year": "2025",
     "image": "/uploads/1764005954174-d1d0c211-7f13-49b7-9867-1519815cdd0d.png",
     "link": "https://github.com/Tokenomics-AI/Tokenomics"
   },
   {
     "title": "AdVantage Ecosystem",
-    "description": "Driving a New Era of Learning with Peer-to-Peer Collaboration and Community Innovation\nAdvantage Ecosystem is a next-generation educational platform designed to foster decentralized, peer-to-peer learning networks. Our mission is to make education more engaging, inclusive, and practical by creating a dynamic ecosystem where students, professionals, and communities collaborate seamlessly.\n",
+    "description": "A peer-learning startup I co-founded in Hyderabad. It reached 1,000+ engineering students, and its Quest Labs pilot with 160+ users earned a 93% learner recommendation score.",
     "status": "Past",
     "year": "2023–2025",
     "link": "https://adveco.in/",
@@ -32,8 +32,8 @@
   },
   {
     "title": "Veritas RAG",
-    "description": "~2-3 ms P50 retrieval latency, ~230 ms cold start on a ~10k-chunk corpus. A portable, local-first retrieval engine that packages your knowledge into a shippable \"retrieval artifact\" for fast, offline, privacy-preserving search, with no vector database and no server.",
-    "status": "Active",
+    "description": "~2.75 ms P50 retrieval, ~262 ms cold start on a 10k-chunk corpus. A portable, local-first retrieval engine that packages your knowledge into a shippable \"retrieval artifact\" for fast, offline, privacy-preserving search, with no vector database and no server. BM25-only, so recall on paraphrased questions is low by design (Recall@10 of 0.143 on a synthetic semantic set).",
+    "status": "Open source",
     "year": "2026",
     "link": "https://github.com/NayanKanaparthi/Veritas-RAG",
     "image": "https://rgjbldklvuetedpmkhwy.supabase.co/storage/v1/object/public/Portfolio-assets/uploads/1768575295585-logo.png"

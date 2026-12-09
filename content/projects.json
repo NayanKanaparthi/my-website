@@ -1,16 +1,18 @@
 [
   {
-    "title": "AIGIS: Open-Source AI Governance CLI",
-    "description": "6,000+ downloads on npm and PyPI, endorsed by a former Washington Post CTO. An open-source command-line tool that compiles a natural-language project description into a deterministic AI governance brief, mapping it against NIST AI RMF, OWASP Top 10 for LLMs, and ISO/IEC 42001 with byte-identical output and overclaim detection. Built on Agent-Computer Interface research: governance content structured for AI coding agents first, humans second.",
+    "title": "AIGIS: Open-Source AI Governance for Coding Agents",
+    "description": "10,000+ downloads on npm and PyPI. An open-source CLI that gives AI coding agents (Claude Code, Codex, Cursor, GitHub Copilot, Windsurf) step-by-step security and compliance procedures mapped to NIST AI RMF, OWASP Top 10 for LLMs, ISO/IEC 42001, the EU AI Act and MITRE ATLAS, then checks the result. In a small blind benchmark (6 runs each), agent-safety defenses present in the code went from 43% without Aigis to 90% with v3.0.",
     "githubLink": "https://github.com/NayanKanaparthi/aigis",
     "projectLink": "https://www.npmjs.com/package/@aigis-ai/cli",
     "type": "project",
     "category": "Open Source, AI Governance, Developer Tools",
-    "date": "2026-04-20",
+    "date": "2026-11-25",
     "tags": [
       "AI",
       "Open Source"
-    ]
+    ],
+    "metric": "10,000+ downloads",
+    "metricSource": "MP L1072, L1595; api.npmjs.org (npm 2,311) + pepy.tech (PyPI 9,502), checked 2026-12-08"
   },
   {
     "title": "Anticipate: Predictive Urban Safety System (NVIDIA Spark Hack NYC 2026)",
@@ -23,7 +25,9 @@
     "tags": [
       "AI",
       "ML Engineering"
-    ]
+    ],
+    "metric": "~1.1 s clip to risk score",
+    "metricSource": "MP L1606"
   },
   {
     "title": "DeepScout: Search-Grounded AI Browser Agent",
@@ -36,11 +40,13 @@
     "tags": [
       "AI",
       "LLM"
-    ]
+    ],
+    "metric": "~6 GB to ~1.7 GB",
+    "metricSource": "MP L977"
   },
   {
     "title": "Veritas RAG: Local-First Retrieval Engine",
-    "description": "~2-3 ms P50 retrieval latency and ~230 ms cold start on a ~10k-chunk corpus. A portable, local-first retrieval engine that packages knowledge into a shippable \"retrieval artifact\" for fast, offline, privacy-preserving search, with no vector database and no server. Includes published failure analysis on semantic queries and a hybrid retrieval roadmap.",
+    "description": "~2.75 ms P50 retrieval and ~262 ms cold start on a 10k-chunk corpus. A portable, local-first retrieval engine that packages knowledge into a shippable \"retrieval artifact\" for fast, offline, privacy-preserving search, with no vector database and no server. It is BM25-only, so recall on paraphrased questions is low by design (Recall@10 of 0.143 on a synthetic semantic set; exact-phrase queries score 1.0). Hybrid retrieval is on the roadmap.",
     "githubLink": "https://github.com/NayanKanaparthi/Veritas-RAG",
     "projectLink": "https://github.com/NayanKanaparthi/Veritas-RAG",
     "type": "project",
@@ -49,22 +55,27 @@
     "tags": [
       "AI",
       "RAG"
-    ]
+    ],
+    "metric": "2.75 ms P50 retrieval",
+    "metricSource": "MP L1396-1397"
   },
   {
-    "title": "Quantitative-Risk-Simulator-using-Correlated-GBM-Monte-Carlo",
+    "title": "Quantitative Risk Simulator: Correlated GBM Monte Carlo",
     "description": "Interactive portfolio risk simulator using correlated Geometric Brownian Motion (GBM) and Monte Carlo simulation. Estimates Value at Risk (VaR), Conditional VaR (CVaR), and probability of loss across multi-asset portfolios. Built with Python and Streamlit.",
     "image": "/uploads/1764006368220-1760297874056.jpeg",
-    "githubLink": "https://github.com/NayanKanaparthi/Quantitative-Risk-Simulator-using-Correlated-GBM-Monte-Carlo",
-    "projectLink": "https://github.com/NayanKanaparthi/Quantitative-Risk-Simulator-using-Correlated-GBM-Monte-Carlo",
+    "githubLink": "",
+    "projectLink": "",
     "category": "Project, Fintech, Risk",
     "tags": [
       "Finance"
-    ]
+    ],
+    "linkNote": "GitHub repo is now private (404 on 2026-12-08); links removed until it is public again.",
+    "metric": "1,000+ correlated price paths",
+    "metricSource": "MP L1128"
   },
   {
     "title": "Reflexive Demand in the AI Infrastructure Boom (Abstract ID: 5694302)",
-    "description": "SSRN Recent Top Paper, ~1,461 reads. “Reflexive Demand in the AI Infrastructure Boom” analyzes the financial mechanics behind the rapid AI buildout from 2022 to 2025. The paper studies how vendor financing, long-dated backlogs, capital intensity, and credit conditions are shaping the current AI cycle across companies like Nvidia, Oracle, Microsoft, Amazon, and Google. It examines whether today’s surge in AI infrastructure reflects real user demand or a reflexive loop driven by financing structures, incentives, and expectations. The research connects this cycle to past investment booms while highlighting what makes the AI wave structurally different.",
+    "description": "SSRN Recent Top Paper. “Reflexive Demand in the AI Infrastructure Boom” analyzes the financial mechanics behind the rapid AI buildout from 2022 to 2025. The paper studies how vendor financing, long-dated backlogs, capital intensity, and credit conditions are shaping the current AI cycle across companies like Nvidia, Oracle, Microsoft, Amazon, and Google. It examines whether today’s surge in AI infrastructure reflects real user demand or a reflexive loop driven by financing structures, incentives, and expectations. The research connects this cycle to past investment booms while highlighting what makes the AI wave structurally different.",
     "image": "https://rgjbldklvuetedpmkhwy.supabase.co/storage/v1/object/public/Portfolio-assets/uploads/1765637576102-research_paper.png",
     "githubLink": "https://github.com/NayanKanaparthi/Reflexive-Demand-in-the-AI-Infrastructure-Boom",
     "projectLink": "https://papers.ssrn.com/abstract=5694302",
@@ -83,10 +94,12 @@
     "tags": [
       "Finance",
       "Quant"
-    ]
+    ],
+    "archived": true,
+    "archivedNote": "Paused by Nayan on 2026-07-10 (STATE.md). Kept for history; not for featuring."
   },
   {
-    "title": "ADHD-Attention LLM: A Mechanistic Interpretability Study",
+    "title": "ADHD-attention LLM: A Mechanistic Interpretability Study",
     "description": "Tested three attention interventions (attention dropout, pre-softmax temperature flattening, and head dropout) on Qwen 2.5 to probe whether loosening attention increases LLM creativity. Delivered a clean negative result with mechanistic failure analysis, written up publicly as \"I Tried to Give an LLM ADHD.\"",
     "type": "project",
     "category": "Mechanistic Interpretability, Research",
@@ -96,7 +109,7 @@
     ]
   },
   {
-    "title": "The Entrepreneur's Playbook An Interactive Guide to Building a Business That Matters",
+    "title": "The Entrepreneur's Playbook: An Interactive Guide to Building a Business That Matters",
     "description": "The Entrepreneur’s Playbook is an interactive guide I created by synthesizing everything I learned during my MIT Bootcamp. It breaks down the full journey of building a meaningful business, from finding your starting point to defining value, validating the problem, developing a business model, and leading your team. Each section distils lessons from MIT’s innovation frameworks into actionable steps, exercises, and tools that help founders think clearly, test ideas fast, and build products that matter.",
     "image": "https://hoagzx9zzcopdoba.public.blob.vercel-storage.com/uploads/1764200843507-Screenshot_2025-11-26_184656.png",
     "githubLink": "",
@@ -105,5 +118,50 @@
     "category": "Entrepreneurship",
     "date": "",
     "tags": []
+  },
+  {
+    "title": "Orivra: Evidence Navigation for AI Agents (public beta)",
+    "description": "Helps AI agents find the evidence an answer depends on and say plainly what they left out. Its first connector, MailWeave, is a read-only Gmail tool for Claude Desktop with a one-click installer, adaptive retrieval and a query-time evidence graph. Public experimental beta since September 24, 2026; launch record of 4,603 tests passed and 267 replant checks caught. Known limits are published with the release.",
+    "githubLink": "https://github.com/NayanKanaparthi/Orivra",
+    "projectLink": "https://www.nayankanaparthi.dev/orivra",
+    "type": "project",
+    "category": "AI Agents, MCP, Open Source",
+    "date": "2026-09-24",
+    "tags": [
+      "AI",
+      "Open Source"
+    ],
+    "metric": "4,600+ tests",
+    "metricSource": "https://github.com/NayanKanaparthi/Orivra/blob/main/docs/releases/LAUNCH_PACKET_0.2.0-beta.1.md"
+  },
+  {
+    "title": "nstack: Claude Skills and Plugins",
+    "description": "The Claude skills and plugins I use to plan, build, check and ship my work, published as an open Claude Code plugin marketplace. Includes evidence-check, venture-assessor, agent-memory-design, ai-pricing-strategy and factory, plus the discover and smoke-test plugins for founders.",
+    "githubLink": "https://github.com/NayanKanaparthi/nstack",
+    "projectLink": "https://github.com/NayanKanaparthi/nstack",
+    "type": "project",
+    "category": "Claude Skills, Developer Tools, Open Source",
+    "date": "2026-11-17",
+    "tags": [
+      "AI",
+      "Open Source"
+    ],
+    "metric": "5 skills, 2 plugins",
+    "metricSource": "https://github.com/NayanKanaparthi/nstack (README skill and plugin tables)"
+  },
+  {
+    "title": "OnePledge: Catching Double-Pledged Loans Across Banks",
+    "description": "NYU Tandon FinTech team project (Fall 2026): a neutral cross-bank check that a lender has not pledged the same loan to two banks, without any bank revealing its loan book. I own layer 1, the bank side and data: a synthetic data generator with an answer key, an outside-records service, the bank agent with its HTTP API, test doubles for the shared services, and the evaluation scorecard. Layer 1 passes 5,473 tests, and the scorecard finds every planted case with 0 false alarms.",
+    "githubLink": "https://github.com/NayanKanaparthi/One-Pledge",
+    "projectLink": "https://github.com/NayanKanaparthi/One-Pledge",
+    "type": "project",
+    "category": "FinTech, Privacy, Systems",
+    "date": "2026-11-24",
+    "tags": [
+      "Finance",
+      "Systems"
+    ],
+    "metric": "5,473 tests (layer 1)",
+    "metricSource": "https://github.com/NayanKanaparthi/One-Pledge (README, Status section)"
   }
 ]

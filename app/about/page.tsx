@@ -1,195 +1,190 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
 import { getAboutContent } from '@/lib/content'
-import Image from 'next/image'
+import { profile } from '@/lib/portfolio'
+import PageHeader from '@/components/work/PageHeader'
+
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'Background, experience and education of Nayan Kanaparthi, AI engineer and MS student at NYU.',
+}
+
+type Role = {
+  title: string
+  company: string
+  location?: string
+  startDate: string
+  endDate?: string
+  description?: string
+}
+
+/** Descriptions are stored as a lead sentence followed by "- " bullet lines. */
+function Description({ text }: { text?: string }) {
+  if (!text) return null
+  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean)
+  const lead = lines.filter((l) => !l.startsWith('- '))
+  const bullets = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2))
+  return (
+    <div className="desc">
+      {lead.length > 0 && <p>{lead[0]}</p>}
+      {bullets.length > 0 && (
+        <ul className="blt">
+          {bullets.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
+      )}
+      {lead.slice(1).map((l) => (
+        <p key={l} className="fine">
+          {l}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+function RoleList({ roles }: { roles: Role[] }) {
+  return (
+    <ol className="entries">
+      {roles.map((role, i) => (
+        <li key={`${role.company}-${role.title}-${i}`} className="entry">
+          <p className="side">
+            {role.startDate}
+            <br />
+            {role.endDate ? `to ${role.endDate}` : 'to now'}
+          </p>
+          <div className="body">
+            <h3>{role.company}</h3>
+            <p className="role">
+              {role.title}
+              {role.location && `, ${role.location}`}
+            </p>
+            <Description text={role.description} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 export default async function AboutPage() {
-  const aboutContent = await getAboutContent()
-  const skills = aboutContent.skills || {
-    Strategy: [],
-    AI: [],
-    Quantitative: [],
-    Product: [],
-  }
+  const about = await getAboutContent()
+  const skills = Object.entries(about.skills || {}).filter(([, items]) => (items as string[]).length > 0)
 
   return (
-    <div className="max-w-5xl mx-auto px-6 sm:px-8 py-16">
-      <div className="mb-16">
-        <div className="flex flex-col md:flex-row items-start md:items-center space-y-6 md:space-y-0 md:space-x-12 mb-12">
-          {aboutContent.image ? (
-            <div className="w-48 h-48 rounded-full overflow-hidden flex-shrink-0">
-              <img
-                src={aboutContent.image}
-                alt="Nayan Kanaparthi"
-                className="w-full h-full object-cover"
-              />
+    <div className="mag">
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+        <filter id="duo" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values=".30 .55 .15 0 0  .30 .55 .15 0 0  .30 .55 .15 0 0  0 0 0 1 0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.075 0.20 0.80 1" />
+            <feFuncG type="table" tableValues="0.094 0.15 0.55 0.91" />
+            <feFuncB type="table" tableValues="0.169 0.20 0.47 0.86" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
+
+      <div className="wrap">
+        <PageHeader title="About" intro="Closing the AI gap: AI that reaches production, can be trusted and actually gets used." />
+
+        <div className="me-grid">
+          <figure className="me-fig">
+            <img
+              src="/portfolio/portrait.jpg"
+              width={922}
+              height={1131}
+              alt="Portrait of Nayan Kanaparthi in a charcoal suit and blue tie, smiling"
+              loading="lazy"
+            />
+          </figure>
+          <div className="me-copy">
+            {about.bio && (
+              <div className="lede">
+                {about.bio
+                  .split(/\n+/)
+                  .filter(Boolean)
+                  .map((para) => (
+                    <p key={para.slice(0, 40)}>{para}</p>
+                  ))}
+              </div>
+            )}
+            <div className="btns">
+              <a href={`mailto:${profile.email}`}>Email</a>
+              <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+              <Link href="/now">What I am doing now</Link>
             </div>
-          ) : (
-            <div className="w-48 h-48 rounded-full bg-navy/10 flex items-center justify-center flex-shrink-0">
-              <span className="text-4xl font-semibold text-navy">NK</span>
-            </div>
-          )}
-          <div className="flex-1">
-            <h1 className="text-4xl md:text-5xl font-semibold text-navy mb-4">Nayan Kanaparthi</h1>
-            <p className="text-xl text-navy/70 leading-relaxed mb-6 serif">
-              {aboutContent.bio || 'Founder, strategist, and AI builder exploring the frontiers of technology and business.'}
-            </p>
           </div>
         </div>
       </div>
 
-      {/* Professional Experience */}
-      {aboutContent.professionalExperience && aboutContent.professionalExperience.length > 0 && (
-        <section className="mb-16">
-          <h2 className="text-2xl font-semibold text-navy mb-8">Professional Experience</h2>
-          <div className="space-y-6">
-            {aboutContent.professionalExperience.map((exp, index) => (
-              <div key={index} className="flex items-start space-x-4 pb-6 border-b border-navy/10 last:border-0">
-                {exp.companyImage && (
-                  <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden bg-white border border-navy/10">
-                    <img
-                      src={exp.companyImage}
-                      alt={exp.company}
-                      className="w-full h-full object-contain p-2"
-                    />
-                  </div>
-                )}
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-navy mb-1">{exp.title}</h3>
-                  <div className="flex items-center space-x-2 text-navy/70 mb-2">
-                    <span className="font-medium">{exp.company}</span>
-                    {exp.location && (
-                      <>
-                        <span>•</span>
-                        <span>{exp.location}</span>
-                      </>
-                    )}
-                  </div>
-                  <div className="text-sm text-navy/60 mb-3">
-                    {exp.startDate} {exp.endDate ? `- ${exp.endDate}` : '- Present'}
-                  </div>
-                  <p className="text-navy/70 leading-relaxed">{exp.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
-      {/* Education */}
-      {aboutContent.education && aboutContent.education.length > 0 && (
-        <section className="mb-16">
-          <h2 className="text-2xl font-semibold text-navy mb-8">Education</h2>
-          <div className="space-y-6">
-            {aboutContent.education.map((edu, index) => (
-              <div key={index} className="flex items-start space-x-4 pb-6 border-b border-navy/10 last:border-0">
-                {edu.universityLogo && (
-                  <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden bg-white border border-navy/10">
-                    <img
-                      src={edu.universityLogo}
-                      alt={edu.university}
-                      className="w-full h-full object-contain p-2"
-                    />
-                  </div>
-                )}
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-navy mb-1">{edu.university}</h3>
-                  <div className="flex items-center space-x-2 text-navy/70 mb-2">
-                    <span className="font-medium">{edu.major}</span>
-                    {edu.location && (
-                      <>
-                        <span>•</span>
-                        <span>{edu.location}</span>
-                      </>
-                    )}
-                    {edu.year && (
-                      <>
-                        <span>•</span>
-                        <span>{edu.year}</span>
-                      </>
-                    )}
-                  </div>
-                  {edu.relevantCoursework && (
-                    <div className="text-sm text-navy/60 mb-3">
-                      <span className="font-medium">Relevant Coursework: </span>
-                      <span>{edu.relevantCoursework}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Leadership Experience */}
-      {aboutContent.leadershipExperience && aboutContent.leadershipExperience.length > 0 && (
-        <section className="mb-16">
-          <h2 className="text-2xl font-semibold text-navy mb-8">Leadership Experience</h2>
-          <div className="space-y-6">
-            {aboutContent.leadershipExperience.map((exp, index) => (
-              <div key={index} className="flex items-start space-x-4 pb-6 border-b border-navy/10 last:border-0">
-                {exp.companyImage && (
-                  <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden bg-white border border-navy/10">
-                    <img
-                      src={exp.companyImage}
-                      alt={exp.company}
-                      className="w-full h-full object-contain p-2"
-                    />
-                  </div>
-                )}
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-navy mb-1">{exp.title}</h3>
-                  <div className="flex items-center space-x-2 text-navy/70 mb-2">
-                    <span className="font-medium">{exp.company}</span>
-                    {exp.location && (
-                      <>
-                        <span>•</span>
-                        <span>{exp.location}</span>
-                      </>
-                    )}
-                  </div>
-                  <div className="text-sm text-navy/60 mb-3">
-                    {exp.startDate} {exp.endDate ? `- ${exp.endDate}` : '- Present'}
-                  </div>
-                  <p className="text-navy/70 leading-relaxed">{exp.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Skills */}
-      <section>
-        <h2 className="text-2xl font-semibold text-navy mb-8">Skills</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {Object.entries(skills).map(([category, items]) => {
-            const skillItems = items as string[]
-            if (skillItems.length === 0) return null
-            
-            return (
-              <div key={category} className="bg-white rounded-lg border border-navy/10 p-6 hover:border-violet/20 transition-colors">
-                <h3 className="text-lg font-semibold text-navy mb-4 pb-3 border-b border-navy/10">{category}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {skillItems.map((skill) => (
-                    <span
-                      key={skill}
-                      className="text-sm font-medium text-navy bg-navy/5 hover:bg-violet/10 hover:text-violet px-3 py-1.5 rounded-md transition-colors"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )
-          })}
-        </div>
-        {Object.values(skills).every((items) => (items as string[]).length === 0) && (
-          <div className="text-center py-12 text-navy/50 border border-dashed border-navy/20 rounded-lg">
-            <p>No skills added yet.</p>
-            <p className="text-sm mt-1">Add skills in the admin panel.</p>
-          </div>
+      <div className="wrap page">
+        {about.professionalExperience?.length > 0 && (
+          <section className="sec first" aria-labelledby="exp-h">
+            <div className="sec-h">
+              <h2 id="exp-h">Experience</h2>
+            </div>
+            <RoleList roles={about.professionalExperience} />
+          </section>
         )}
-      </section>
+
+        {about.education?.length > 0 && (
+          <section className="sec" aria-labelledby="edu-h">
+            <div className="sec-h">
+              <h2 id="edu-h">Education</h2>
+            </div>
+            <ol className="entries">
+              {about.education.map((edu, i) => (
+                <li key={`${edu.university}-${i}`} className="entry">
+                  <p className="side">{edu.year}</p>
+                  <div className="body">
+                    <h3>{edu.university.trim()}</h3>
+                    <p className="role">
+                      {edu.major}
+                      {edu.location && `, ${edu.location}`}
+                    </p>
+                    {edu.relevantCoursework && (
+                      <div className="desc">
+                        <p>Coursework: {edu.relevantCoursework}</p>
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {about.leadershipExperience?.length > 0 && (
+          <section className="sec" aria-labelledby="lead-h">
+            <div className="sec-h">
+              <h2 id="lead-h">Leadership and community</h2>
+            </div>
+            <RoleList roles={about.leadershipExperience} />
+          </section>
+        )}
+
+        {skills.length > 0 && (
+          <section className="sec" aria-labelledby="kit-h">
+            <div className="sec-h">
+              <h2 id="kit-h">Toolkit</h2>
+            </div>
+            <dl className="entries kit">
+              {skills.map(([category, items]) => (
+                <div key={category} className="entry tight">
+                  <dt className="side">{category}</dt>
+                  <dd className="body">{(items as string[]).join(', ')}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+      </div>
     </div>
   )
 }

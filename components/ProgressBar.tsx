@@ -12,7 +12,7 @@ export default function ProgressBar() {
       const documentHeight = document.documentElement.scrollHeight
       const scrollTop = window.scrollY
       const progress = (scrollTop / (documentHeight - windowHeight)) * 100
-      progressBar.style.width = `${Math.min(progress, 100)}%`
+      progressBar.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 100) / 100})`
     }
 
     window.addEventListener('scroll', updateProgress)

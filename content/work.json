@@ -35,14 +35,83 @@
     ]
   },
   {
+    "slug": "orivra",
+    "title": "Orivra: Helping AI Agents See the Evidence Behind an Answer",
+    "client": "Open Source (MIT)",
+    "year": "2026",
+    "category": "AI Agents, MCP, Retrieval, Evaluation",
+    "context": "Orivra helps AI agents navigate large information spaces, find the evidence an answer depends on, and say plainly what they left out. MailWeave, its first connector, is a read-only Gmail tool packaged as a Claude Desktop extension. I built it solo, directing AI coding agents, and released it as a public experimental beta (v0.2.0-beta.1) on September 24, 2026.",
+    "problem": "AI assistants connected to email can receive a citation to a message they cannot see. Search finds the right thread, the preview leaves out the message that caused the match, and the agent then invents the content or reports it missing. This failure class is documented in four public issue reports. No fixed \"show N messages\" rule works, because the answering message can sit anywhere in a long thread.",
+    "approach": "I treated it as a disclosure problem, not a ranking problem. Every response either includes a retrieved message or carries a record naming the limit that withheld it and the exact call that fetches it. Partiality is derived from the payload, never asserted. Expensive retrieval runs only when the cheap route falls short, and \"not found\" is reserved for cases where every applicable path ran.",
+    "frameworks": [
+      "Model Context Protocol (MCP) server design",
+      "Context engineering and progressive disclosure",
+      "Query-time evidence graphs",
+      "Replant (mutation-style) testing"
+    ],
+    "implementation": [
+      "Read-only Gmail connector that requests only gmail.readonly and cannot send, delete or modify mail",
+      "Adaptive retrieval: Gmail search and thread structure first, then local embeddings and cross-encoder reranking only when needed",
+      "Query-time evidence graph that keeps observed links separate from inferred ones",
+      "One-click Claude Desktop installer that bundles Python and the app’s Google OAuth client, so users need no Terminal and no Google Cloud project",
+      "Product site with download, setup guide, privacy policy and terms"
+    ],
+    "outcomes": [
+      "Problem to public beta in under four weeks",
+      "Launch record: 4,603 tests passed and all 267 replant checks caught (each removes a behaviour and requires a named test to fail)",
+      "Deferred a planned comparison against the native connector after my own adversarial review of the benchmark found leaked answers",
+      "Known limits published with the release: Google’s Gmail verification is incomplete, repository CI is not green, and retrieval quality is not yet measured"
+    ],
+    "learnings": [
+      "Disclosure can matter more than ranking: an agent that knows what it is missing can go and get it",
+      "Run the adversarial review on your own benchmark before you trust its result",
+      "Installability is a product feature: removing Terminal and cloud setup was the real unlock for non-developers"
+    ],
+    "metric": "4,600+ tests",
+    "metricSource": "https://github.com/NayanKanaparthi/Orivra/blob/main/docs/releases/LAUNCH_PACKET_0.2.0-beta.1.md"
+  },
+  {
+    "slug": "berkley-ai-native-ecosystem",
+    "title": "Building an AI-native entrepreneurship ecosystem at NYU",
+    "client": "Berkley Center for Entrepreneurship, NYU Stern",
+    "year": "2026",
+    "category": "AI Products, Founder Tools, Research, Agents",
+    "context": "The Berkley Center for Entrepreneurship supports NYU founders across every school. Founders now build with AI from day one, and the Center needed tools, research and a shared language for doing that well. I lead the Center's AI work as a part-time graduate assistant.",
+    "problem": "Most founder programs teach AI as a topic. Founders need it as a working method: tools that help them find a real problem, build the smallest thing that tests it, and launch it, plus evidence about what actually works for AI-native companies.",
+    "approach": "Build the ecosystem in layers: tools founders use directly, research that tells us what works, and a newsletter that shares it. Every tool is tested before anyone relies on it, and every research claim is checked against primary sources by a separate verifier.",
+    "frameworks": [
+      "Claude plugins and agent skills",
+      "Retrieval-augmented generation",
+      "Evidence-first research with verifier agents",
+      "Tests and evals before claims"
+    ],
+    "implementation": [
+      "Discover, Build and Launch: Claude plugin kits that take founders from finding a problem to shipping and launching a product, built for the Center's AI Build Lab for Founders",
+      "A citation-first AI assistant for founders, engineered to a production standard with 558 backend and 21 frontend tests; deployment is pending university IT review",
+      "A research program on how AI-native startups get built: 18 case studies, 12 that worked and 6 matched failures, each fact-checked by a separate verifier",
+      "Leverage, the Center's newsletter on how founders build with AI, which I edit and write"
+    ],
+    "outcomes": [
+      "Founder kits built for the AI Build Lab for Founders, fall 2026",
+      "An assistant built to a production standard, waiting on university IT review",
+      "A first working paper drafted from the case-study research"
+    ],
+    "learnings": [
+      "Founders adopt AI tools that do the next step with them, not for them",
+      "A research claim is only as good as the check that tried to break it"
+    ],
+    "metric": "18 case studies",
+    "metricSource": "MP L732"
+  },
+  {
     "slug": "goldman-bib-ai-adoption",
-    "title": "Goldman Sachs Black in Business × NYU Stern: 97.7% AI Adoption by Design",
+    "title": "Goldman Sachs Black in Business × NYU Stern: AI Tools for First-Time AI Users",
     "client": "NYU Stern School of Business (Goldman Sachs BiB Program)",
     "year": "2026",
     "category": "AI Enablement, EdTech, Product, Adoption Science",
-    "context": "The Goldman Sachs Black in Business program, delivered in partnership with NYU Stern, teaches entrepreneurship to a cohort of 265 Scholars running real businesses. As AI Graduate Assistant, I embedded structured AI systems into the learning and operational workflows of the program: prompt systems first, then production web applications.",
-    "problem": "Most enterprise AI rollouts hit 30-60% usage and decay within 90 days. Here the users were non-technical small business owners, the stakes included academic integrity and sponsor brand standards, and the tools had to scaffold thinking without doing the work for people.",
-    "approach": "Design for adoption from day one: module-specific prompt libraries aligned to the curriculum, evidence-tagging and decision checkpoints to prevent shortcut behavior, and AI outputs framed as reflection material rather than answers. Then graduate from prompt cards to interactive production tools Scholars use directly inside the curriculum.",
+    "context": "The Goldman Sachs Black in Business program, delivered by NYU Stern, is an accelerator for Black women small-business owners. Many run their businesses from their phones and had not used AI before. I joined NYU Stern as the program's AI Graduate Assistant in February 2026 to bring AI into the curriculum.",
+    "problem": "First-time AI users drop off at every extra step. The tools had to help busy owners think through their own business without doing the work for them, and work on a phone.",
+    "approach": "With the faculty lead I co-developed seven principles for AI cards: use AI only where the difficulty justifies it, the scholar writes first, one paragraph per card, one prompt per deliverable, specific check questions, a stop signal on every card, and design only for real friction points. Tools came second, and each one was built for low-literacy, phone-first use with nothing stored about the scholar.",
     "frameworks": [
       "Adoption Science (novelty decay, workflow embedding)",
       "Curriculum-Aligned AI Design",
@@ -50,63 +119,61 @@
       "Data Minimization & Governance"
     ],
     "implementation": [
-      "Designed module-specific prompt libraries for customer discovery, persona design, and channel selection",
-      "Built and shipped the SMART Goal Builder: a production web app (React, Vercel Edge Functions, LLM-guided conversational flow) that walks business owners from a vague aspiration to a polished SMART goal",
-      "Built and shipped the BiB Financial Benchmark Tool: P&L margin comparison against benchmarks for 37 industries, built from data aggregating ~4.5M privately held U.S. businesses, with AI-powered industry matching",
-      "Engineered the benchmark dataset from 34 enterprise industry PDFs with a Python extraction pipeline; 185 of 185 spot-checked values matched source exactly",
-      "Designed session-isolated, zero-persistence architecture so Scholar financial data never leaves their device",
-      "Added \"check the AI response\" guidance to every AI output, teaching verification habits alongside the tools"
+      "Redesigned the program's AI prompt cards for first-time AI users, with fewer, simpler steps",
+      "Built a finance benchmarking tool where scholars compare their numbers with industry peers, designed so it stores nothing about the scholar",
+      "Built the tool's industry benchmark dataset with an extraction pipeline and cross-checks",
+      "Helped update the program's capstone rubric and analyzed program survey data"
     ],
     "outcomes": [
-      "97.7% adoption: 259 of 265 Scholars used the Module 1 AI prompts in their assignments",
-      "96.5% rated the prompts helpful; zero Scholars rated them \"not at all helpful\"",
-      "Zero negative-intent non-use: the six non-users cited operational friction, not AI rejection",
-      "89% of Scholars now use AI daily or weekly in their actual businesses",
-      "Observed non-use patterns matched the failure modes predicted in my published SSRN research on AI adoption"
+      "Prompt cards and tools designed for phone-first, first-time AI users",
+      "A checked industry benchmark dataset behind the finance tool"
     ],
     "learnings": [
-      "Adoption is engineered through workflow embedding, not announced through training sessions",
+      "Every extra step is a stopping point for a first-time AI user",
       "Non-technical users adopt AI when it scaffolds their thinking instead of replacing it",
-      "Universal adoption AND universal satisfaction is achievable when tools are curriculum-native",
-      "Field results validating your own published framework is the strongest research signal there is"
+      "Report a survey number with its denominator and its limits, or not at all"
     ]
   },
   {
     "slug": "berkley-rag-production-hardening",
-    "title": "From Prototype to Production: Hardening a University RAG Assistant",
+    "title": "Engineering a University RAG Assistant to a Production Standard",
     "client": "Berkley Center for Entrepreneurship, NYU Stern",
     "year": "2026",
     "category": "AI Engineering, RAG Systems, Production Reliability, Security",
-    "context": "NYU's Berkley Center for Entrepreneurship serves 1,100+ startup teams per year, and staff were drowning in repetitive program questions. I scoped and built an AI knowledge assistant grounded exclusively in verified institutional content, with streaming, citation-backed answers and multi-turn follow-ups, then led the production-hardening effort that took it from working prototype to reliable internal tool.",
-    "problem": "A RAG prototype that answers correctly in a demo is not a production system. The real challenges: hallucination risk against institutional trust, abuse and cost exposure on the expensive LLM path, latency, and reliability under concurrent load, all on a university budget.",
-    "approach": "Grounded-first architecture: every answer must trace to approved sources with citations. Then production hardening in layers: a semantic cache in front of the LLM, a guardrail register covering rate limits and abuse controls executed before any expensive work, structured telemetry for product analytics, and a maker/checker review loop that drove open findings to zero.",
+    "context": "I scoped and built an AI support assistant for NYU Stern’s Berkley Center for Entrepreneurship, grounded only in the Center’s own content, with streaming, citation-backed answers and follow-up questions. Then I led the work to engineer it to a production standard. Deployment is pending university IT review.",
+    "problem": "Founders kept asking mentors questions the website already answered, and a confidently wrong answer can cost a founder a deadline. A RAG demo that works once is not enough: the assistant had to cite every claim, abstain when its sources lacked the answer, stay cheap enough for a center budget, and hold up under concurrent use.",
+    "approach": "Grounded-first architecture: every answer must trace to approved sources with citations, and the assistant abstains when context is insufficient. Then hardening in layers: a semantic cache in front of the LLM, rate limits and abuse controls that run before any expensive work, per-query telemetry, a deterministic retrieval evaluation in CI, and an AI-assisted maker/checker review loop against a written definition of done.",
     "frameworks": [
-      "Retrieval-Augmented Generation (FAISS, query expansion, semantic chunking)",
-      "OWASP LLM Top 10 threat modeling",
-      "Semantic Caching (Postgres + pgvector, HNSW)",
-      "Test-Driven Production Hardening"
+      "Retrieval-Augmented Generation (FAISS, query expansion, heading-aware chunking)",
+      "OWASP LLM Top 10 and NIST AI RMF threat modeling",
+      "Semantic Caching (Postgres + pgvector)",
+      "Deterministic retrieval evaluation (hit@k, MRR, negative controls)"
     ],
     "implementation": [
-      "End-to-end pipeline: web scraping, semantic chunking, embeddings, FAISS similarity search, query expansion, streamed cited responses",
-      "Postgres + pgvector semantic cache with similarity-threshold gating, TTL, and content-versioned invalidation",
-      "Guardrail register (15 cases): session/IP rate limits, burst limits, concurrent-stream caps, prompt-size and loop detection, all executed before cache, retrieval, or generation",
-      "Natively async re-architecture (AsyncOpenAI, async connection pools, async SSE) proven under a 25-concurrent-stream test",
-      "Redis-backed sliding-window rate limiting with bounded in-memory fallback and fail-open degradation",
-      "Structured per-query telemetry: answer rate, cache hits, latency, cost, and failure reasons"
+      "Pipeline: website scraping, heading-aware chunking, OpenAI embeddings, FAISS search, conditional query expansion, and streamed answers with [Source N] citations (FastAPI + React)",
+      "Postgres + pgvector semantic cache, version-gated by prompt and retrieval hashes, with quality gates that reject short, uncited or low-confidence answers",
+      "Seven rate-limit and execution guardrails built and tested (session, IP, burst, concurrent-stream, prompt-size, history and repeat-prompt limits), all run before cache, retrieval or generation, drawn from a 15-case guardrail register mapped to the OWASP LLM Top 10 and NIST AI RMF",
+      "Fully async request path (AsyncOpenAI, async connection pools, async SSE), with 25+ simultaneous streams shown non-blocking against a deliberately blocking control",
+      "Redis-backed sliding-window rate limiting with a bounded in-memory fallback",
+      "Deterministic, CI-gated retrieval evaluation over a 154-question bank, plus hybrid BM25 + dense retrieval and a cross-encoder reranker built behind default-off flags",
+      "Multi-stage non-root Docker images and a 5-job CI pipeline"
     ],
     "outcomes": [
-      "55% semantic cache hit rate; cached answers 41x faster (357 ms vs ~14.7 s) at 98% lower cost per hit",
-      "Resolved ~25 review findings, including 5 high-severity issues (one a cross-conversation cache leak), to zero open issues",
-      "Test suite grown from 33 to 207 backend tests plus 21 frontend tests, hermetic and deterministic",
-      "One slow request can no longer freeze others, verified with sabotage-tested concurrency suites",
-      "Serving 1,100+ startup teams per year with grounded, citation-backed answers"
+      "Grew the test suite to 558 backend and 21 frontend tests",
+      "Resolved ~25 code-review findings, including 5 high-severity issues (one a cross-conversation cache leak, another a sync call that froze the server), to zero open",
+      "On a 40-question paraphrase benchmark (20 canonical, 20 paraphrased), cached answers came back ~41x faster than a cold miss (357 ms vs ~14.7 s) at ~98% lower cost per hit, and 11 of 20 paraphrases hit the cache",
+      "Reranking lifted website hit@1 from 0% to 25% but cut knowledge-base hit@1 from 97.4% to 89.7%, so it stays off by default and the trade-off went to the Center’s leadership in writing",
+      "Caught internal data surfacing in answers during a leadership QA review and removed the source before launch, then turned the 154-question review into 112 routed content fixes",
+      "Deployment pending university IT review"
     ],
     "learnings": [
       "The distance between \"RAG demo\" and \"production RAG\" is mostly guardrails, caching, telemetry, and tests",
-      "Caching semantic answers requires content-versioned invalidation; stale answers are trust killers",
+      "Caching semantic answers requires versioned invalidation; stale answers are trust killers",
       "Follow-up questions must bypass shared caches: history-dependent answers leak across conversations",
-      "A maker/checker agent review loop is a genuinely effective way to drive findings to zero"
-    ]
+      "Report a retrieval gain together with the regression it caused"
+    ],
+    "metric": "558 backend tests",
+    "metricSource": "MP L655"
   },
   {
     "slug": "anticipate-predictive-urban-safety",
@@ -130,7 +197,7 @@
       "Cached feature-extraction pipelines for mp4 and PNG-frame datasets (~1.1 s and ~410 ms per clip)",
       "FastAPI + WebSocket server streaming telemetry and risk scores to a Next.js dashboard",
       "Live HLS ingestion from three real NYC DOT traffic cameras, processed continuously in 5-second chunks",
-      "On-device Llama-3.1-8B report generator producing schema-constrained JSON incident reports",
+      "Integrated a teammate’s on-device Llama-3.1-8B report generator, which produces schema-constrained JSON incident reports, into the server",
       "Docker + docker-compose deployment on the NVIDIA NGC PyTorch container with GPU passthrough"
     ],
     "outcomes": [
@@ -145,43 +212,50 @@
       "End-to-end latency budgets are won or lost in decode and I/O, not model inference",
       "BF16 training needs deliberate numerical-stability workarounds (FP32 casts in loss functions)",
       "A 24-hour hackathon demo is evidence of feasibility, not production readiness; the honest framing matters"
-    ]
+    ],
+    "metric": "~1.1 s clip to risk score",
+    "metricSource": "MP L1606"
   },
   {
     "slug": "aigis-ai-governance-cli",
-    "title": "AIGIS: An Open-Source Compiler for AI Governance",
+    "title": "AIGIS: Teaching AI Coding Agents to Build Safer AI Products",
     "client": "Open Source (npm + PyPI)",
     "year": "2026",
     "category": "Developer Tools, AI Governance, Open Source, Release Engineering",
-    "context": "Most AI governance tooling assumes a human will read the output, but AI coding agents consume context differently: limited windows, structure-parsing, explicit branching signals. AIGIS v2 was rebuilt around that gap. One command, aigis build \"customer support chatbot with order history\", compiles a natural-language project description into a deterministic governance brief mapped against NIST AI RMF, OWASP Top 10 for LLMs, and ISO/IEC 42001.",
-    "problem": "Developers shipping AI features rarely know which governance obligations apply to them, and existing frameworks are hundreds of pages written for compliance teams. How do you make governance consumable by the AI coding agents that increasingly write the code, in a way that is deterministic, auditable, and free of safety-washing?",
-    "approach": "Rebuilt v1 (a content library) into v2 (a compiler): a deterministic layer (39-trigger curated resolver, byte-identical brief assembly verified by SHA-256), a content layer (governance procedures as markdown \"fat skills\"), and an agent layer (runtime reasoning delegated to the user's coding agent). Development was benchmark-driven: ~170 agent invocations across 8 steps, measuring precision, recall, and F1 for governance-trait classification, with honest disclosure of a recall regression.",
+    "context": "AI coding agents write code that works but often skips security, audit and compliance controls, and governance review usually arrives after the build. AIGIS is an open-source CLI that sits between you and your coding agent (Claude Code, Codex, Cursor, GitHub Copilot or Windsurf). After one setup command, the agent picks the right procedures, implements them and checks the result, mapped to NIST AI RMF, OWASP Top 10 for LLMs, ISO/IEC 42001, the EU AI Act and MITRE ATLAS. I conceived, specified, benchmarked and released it, directing coding agents against a written spec and benchmark gates.",
+    "problem": "Governance frameworks are long documents written for compliance teams, and coding agents read context differently: small windows, numbered steps, explicit branching. How do you give an agent governance in a shape it can actually follow, deterministically, without the tool making claims it cannot back up?",
+    "approach": "v1 (March 2026) was a content library organized by concern rather than by framework. v2 turned it into a compiler: one command turns a plain-English project description into a deterministic brief, byte-identical for the same input, using a JSON-schema-validated trigger resolver. v2.1 added EU AI Act mapping, audit-prep reports, a GitHub Action and a pre-commit hook. v3.0 bundles the MITRE ATLAS catalog offline and adds `aigis threats`, so the agent builds a threat model on its own. v3.1 adds Codex support. The tool itself makes no LLM calls and has no cloud service, telemetry or accounts.",
     "frameworks": [
       "Agent-Computer Interface design (SWE-agent, NeurIPS 2024)",
       "Thin Harness / Fat Skills architecture",
-      "NIST AI RMF · OWASP LLM Top 10 · ISO/IEC 42001",
-      "Benchmark-Driven Development (precision / recall / F1)"
+      "NIST AI RMF, OWASP LLM Top 10, ISO/IEC 42001, EU AI Act and MITRE ATLAS",
+      "Blind, benchmark-gated development"
     ],
     "implementation": [
-      "Deterministic 39-trigger resolver with JSON-validated, schema-checked trigger-to-trait mappings",
-      "Overclaim recognizers: regex checks that catch safety-washing patterns and prevent false governance claims",
-      "Byte-identical brief generation: the same input always produces the same SHA-256-verifiable output",
-      "Dual-registry publishing (npm @aigis-ai/cli + PyPI aigis-cli) with CI-enforced content parity between packages",
-      "IDE integration via rules files for Cursor, Claude Code, Copilot, and Windsurf"
+      "Deterministic brief generation: the same input always produces the same SHA-256-verifiable output",
+      "JSON-schema-validated trigger resolver, grown from 39 to 66 triggers in v2.1",
+      "Overclaim recognizers: regex checks that flag safety-washing claims",
+      "`aigis threats`: maps a project to MITRE ATLAS techniques, linked mitigations, Aigis guides and gaps, from a catalog bundled offline (16 tactics, 221 techniques, 44 mitigations)",
+      "21 governance areas and 17 verify checklists, including agent-permissions and agent-tool-safety areas for agentic systems",
+      "Lockstep releases to npm (@aigis-ai/cli) and PyPI (aigis-cli) with CI-enforced content parity",
+      "One-command setup for Claude Code, Codex, Cursor, GitHub Copilot and Windsurf"
     ],
     "outcomes": [
-      "6,000+ total downloads across npm and PyPI with zero paid promotion",
-      "446 downloads in the first 24 hours of the v2 launch",
-      "Endorsed by a former Washington Post CTO",
-      "Governance benchmark: precision 0.847 (+15% over no-tool baseline), F1 0.837 (+6%), rubric score 48.7/50 vs 27/50 baseline",
-      "Published full benchmark methodology including the recall regression, choosing composite-metric integrity over single-metric wins"
+      "10,000+ downloads across npm and PyPI. Downloads are not users: AIGIS has no telemetry by design, so activation is unmeasured.",
+      "Blind benchmark, 6 runs per setup graded in one blind pass: agent-safety defenses present in the code rose from 43% with no Aigis to 75% with v2.1.1 and 90% with v3.0",
+      "With v3.0 the agent ran a threat model on its own in 6 of 6 runs (0 of 6 on v2.1.1) and told the user about uncovered gaps in 6 of 6",
+      "All 9,604 MITRE ATLAS references AIGIS prints matched MITRE’s own data",
+      "v2 trait classification compared with v1: precision 0.74 to 0.85, F1 0.79 to 0.84",
+      "Published a correction to the first v3 benchmark numbers after finding a grading bug, then regraded blind"
     ],
     "learnings": [
       "Content designed for agent consumption first is a different discipline from documentation for humans",
       "Deterministic operations belong in code, domain judgment in content, runtime reasoning in the agent",
       "Honest negative findings build more trust than inflated benchmarks",
-      "Launch-day distribution is a product surface: multi-registry parity and release engineering matter"
-    ]
+      "A small blind benchmark with its limits stated beats a big number nobody can check"
+    ],
+    "metric": "10,000+ downloads",
+    "metricSource": "MP L1072, L1595; api.npmjs.org (npm 2,311) + pepy.tech (PyPI 9,502), checked 2026-12-08"
   },
   {
     "slug": "tokenomics-ai-optimization",
@@ -191,7 +265,7 @@
     "category": "AI Engineering, Agentic Systems, Cost Optimization, LLM Infrastructure",
     "context": "As LLM adoption grows, teams face rapidly increasing inference costs driven by inefficient prompts, long contexts, and redundant retrieval. Token usage often scales faster than value, creating a hidden cost spiral in AI systems. I built Tokenomics, an AI token optimization layer designed to reduce cost, latency, and context overhead while maintaining output quality.",
     "problem": "LLM workflows frequently waste tokens due to unnecessary context, repeated information, and unoptimized retrieval. This leads to:\n• High inference costs\n• Slower response times\n• Inefficient pipeline design\n• Difficulty scaling multi-step agent systems\n\nThe challenge: How do you systematically reduce token usage while improving or preserving output quality?",
-    "approach": "Built an inference optimization layer that decides, per query, whether to answer from a semantic FAISS cache, compress the prompt with LLMLingua-2, or route to the cheapest capable model via UCB multi-armed bandit routing. A knapsack token-budget orchestrator allocates spend, cascading inference escalates only when a lightweight model fails, and every decision is benchmarked: the headline number comes from a 50-query benchmark measuring cost per query with quality checks, with savings attributed per component.",
+    "approach": "Built an inference optimization layer that decides, per query, whether to answer from a semantic FAISS cache, compress the prompt with LLMLingua-2, or route to the cheapest capable model via UCB multi-armed bandit routing. A knapsack token-budget orchestrator allocates spend, cascading inference escalates only when a lightweight model fails, and savings are attributed per component on a 50-query benchmark. The only quality check in that benchmark was a minimum-length proxy, so the result is a cost result.",
     "frameworks": [
       "Agentic Workflows",
       "Prompt Compression",
@@ -203,26 +277,27 @@
       "LLM Systems Design"
     ],
     "implementation": [
-      "Built a multi-step optimization agent for prompt rewriting and context reduction",
-      "Implemented retrieval pruning to eliminate unnecessary document chunks",
-      "Designed context-ranking algorithms to prioritize high-signal information",
-      "Added token usage benchmarking for before/after comparisons",
-      "Engineered a quality guardrail to verify output fidelity",
-      "Developed an interface for integrating the layer into existing workflows"
+      "Semantic FAISS cache for repeated and near-duplicate queries",
+      "UCB multi-armed bandit routing to the cheapest capable model",
+      "LLMLingua-2 prompt compression",
+      "Knapsack token-budget orchestrator driven by an ML complexity classifier (~90% accuracy)",
+      "Cascading inference with an escalation predictor (~85% accuracy)",
+      "Multi-provider support (OpenAI, Gemini, self-hosted vLLM) with circuit breakers and a live observability dashboard"
     ],
     "outcomes": [
-      "~90% LLM API cost reduction: $0.218 to $0.014 across a 50-query benchmark, with quality preserved",
+      "~90% lower LLM API cost than an all-GPT-4o baseline: $0.218 to $0.014 across a 50-query benchmark",
       "Savings attribution measured per component: UCB bandit routing ~75%, semantic caching ~22%, prompt compression ~3%",
-      "ML complexity classifier at ~90% accuracy drives the token-budget orchestrator; escalation predictor at ~85% accuracy powers cascading inference",
+      "Quality was checked only with a minimum-length proxy (3 of 50 answers failed it), so I report the cost result, not a quality claim",
       "Multi-provider support (OpenAI, Gemini, self-hosted vLLM) with circuit-breaker resilience and a live observability dashboard"
     ],
     "learnings": [
       "Most AI cost problems come from context misuse, not model size",
-      "Retrieval pruning dramatically improves both cost and output clarity",
+      "Routing does most of the saving: in this benchmark the bandit router drove ~75% of it",
       "Optimization layers should be model-agnostic to scale across platforms",
-      "Token efficiency directly improves user experience and system reliability",
-      "Agentic systems need guardrails to balance optimization with fidelity"
-    ]
+      "A cost benchmark needs a real quality check before it can say anything about quality"
+    ],
+    "metric": "~90% lower API cost vs all-GPT-4o",
+    "metricSource": "MP L231, L997"
   },
   {
     "slug": "advantage-ecosystem-questlabs",
