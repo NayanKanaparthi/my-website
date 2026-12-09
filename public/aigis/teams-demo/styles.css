@@ -630,3 +630,7 @@ body.is-demo .demo-hide { visibility: hidden; }
 .caption { grid-template-columns: auto minmax(0, 1fr) auto; width: min(860px, calc(100vw - 48px)); font-size: 1.375rem; }
 .caption__step { padding: 5px 10px; border-radius: var(--radius-pill); background: var(--color-graphite-3); color: var(--color-accent-2); font-size: var(--text-sm); }
 .caption__step:empty { display: none; }
+
+/* Demo: no moving highlight box (owner's call). Captions alone explain each screen. */
+.spotlight { display: none !important; }
+.spot { outline: none !important; }
