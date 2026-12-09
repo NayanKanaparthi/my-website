@@ -1,12 +1,12 @@
 {
-  "bio": "Graduate student at NYU building production AI systems: RAG platforms, agentic workflows, and foundation-model pipelines. Currently an AI Solutions and Enablement Intern at Avis Budget Group and an AI Graduate Assistant on the Goldman Sachs Black in Business program at NYU Stern. Two SSRN-published papers on AI infrastructure economics and AI adoption. MIT Bootcamp alum and co-founder of AdVantage Ecosystem.",
+  "bio": "My work closes the AI gap: the distance between what AI models can do and what organizations actually get from them. That means AI products and infrastructure that reach production, tools that make AI agents trustworthy, and research on how AI is reshaping business. I study Management of Technology at NYU, with a focus on AI in business strategy and finance, and I write the tests and evals before I build anything, and before I make a claim.\nI created AIGIS, open-source governance for AI coding agents with 10,000+ downloads on npm and PyPI, and Orivra, which helps AI agents find the right information and bring back evidence you can check. At Avis Budget Group, I took a system from early idea to production. At NYU Stern's Berkley Center for Entrepreneurship, I am building an AI-native entrepreneurship ecosystem: an AI assistant for founders, plugin kits for the AI Build Lab for Founders, research on how AI-native startups get built, and Leverage, the Center's newsletter, which I edit. I also built AI tools for first-time AI users in NYU Stern's Goldman Sachs Black in Business program.\nBefore NYU, I co-founded AdVantage Ecosystem, a peer-learning startup in Hyderabad. My two SSRN papers cover AI infrastructure economics and AI agents in organizations.",
   "timeline": [],
   "skills": {
     "Strategy": [
       "Strategic Market Analysis, Go-To-Market Strategy, Competitive Analysis, Digital Transformation, Business Development, Stakeholder Management, Innovation Strategy, AI Governance (NIST AI RMF, OWASP LLM, ISO 42001), Executive Communication, Financial Modeling, Project Management"
     ],
     "AI": [
-      "Retrieval-Augmented Generation (RAG), LLM Fine-Tuning (QLoRA / LoRA), vLLM & GPU Inference Serving, Agentic Systems & Tool-Calling, Foundation-Model Video Pipelines (V-JEPA 2), Semantic Caching (FAISS, pgvector), Guardrails & Rate Limiting, LLM Evaluation & Benchmarking, Inference Cost Optimization, AWS Bedrock & Serverless AI, FastAPI, Docker & Kubernetes (EKS), Prompt Engineering, Model Context Protocol (MCP)"
+      "Retrieval-Augmented Generation (RAG), LLM Fine-Tuning (QLoRA / LoRA), vLLM & GPU Inference Serving, Agentic Systems & Tool-Calling, Foundation-Model Video Pipelines (V-JEPA 2), Semantic Caching (FAISS, pgvector), Guardrails & Rate Limiting, LLM Evaluation & Benchmarking, Inference Cost Optimization, AWS Bedrock & Serverless AI, FastAPI, Docker, Prompt Engineering, Model Context Protocol (MCP)"
     ],
     "Quantitative": [
       "Monte Carlo Simulation, Geometric Brownian Motion (GBM), Value at Risk (VaR / CVaR), Statistical Arbitrage & Cointegration, Portfolio Analytics, Financial Modeling, Python Analytics, SQL, Statistical Modeling, Data Visualization"
@@ -22,7 +22,7 @@
       "company": "Avis Budget Group",
       "location": "Parsippany, New Jersey",
       "startDate": "Jun 2026",
-      "endDate": "",
+      "endDate": "Dec 2026",
       "description": "Building enterprise AI applications and supporting practical AI adoption, with ownership across discovery, development, and evaluation.\n- Built full-stack applications and data pipelines, with automated testing and careful attention to data quality\n- Collaborated with platform engineers on cloud application delivery\n- Translated business needs into scoped products and communicated technical tradeoffs to stakeholders\n- Designed and led practical AI enablement workshops for teams in the US and UK\nInternal applications, business data, and implementation details are confidential."
     },
     {
@@ -31,16 +31,16 @@
       "location": "New York City",
       "startDate": "Feb 2026",
       "endDate": "",
-      "description": "Building and deploying AI tools for the Goldman Sachs Black in Business program, delivered in partnership with NYU Stern, embedding structured AI systems into the learning and operational workflows of an entrepreneurship cohort of 265 Scholars.\n- Designed and operationalized an AI-assisted learning framework with module-specific prompt libraries; Module 1 measured 97.7% adoption (259 of 265 Scholars) and 96.5% rated the prompts helpful, with zero \"not at all helpful\" ratings\n- Built and shipped the SMART Goal Builder, a production web app (React, Vercel Edge Functions, LLM-guided conversational flow) that walks non-technical business owners from a vague aspiration to a polished SMART goal\n- Built and shipped the BiB Financial Benchmark Tool: Scholars compare their P&L margins against industry benchmarks across 37 industries, built from data aggregating ~4.5M privately held U.S. businesses, with AI-powered industry matching and plain-English interpretation\n- Designed data-minimization and governance guardrails aligned with institutional and sponsor risk expectations",
+      "description": "AI Graduate Assistant at NYU Stern on the Goldman Sachs Black in Business program, an accelerator for Black women small-business owners, many of them new to AI.\n- Redesigned the program's AI prompt cards for first-time AI users\n- Built a finance benchmarking tool and its industry dataset, designed to store nothing about the scholar\n- Supported the capstone rubric and analyzed program survey data",
       "companyImage": "https://rgjbldklvuetedpmkhwy.supabase.co/storage/v1/object/public/Portfolio-assets/uploads/1772226828267-ChatGPT_Image_Feb_27__2026__04_13_28_PM.png"
     },
     {
-      "title": "AI and Innovation Grad Assistant",
+      "title": "Graduate Assistant",
       "company": "Berkley Center for Entrepreneurship, NYU Stern School of Business",
       "location": "New York City",
       "startDate": "Jan 2026",
       "endDate": "",
-      "description": "Scoped and built end to end an AI-powered RAG knowledge assistant for NYU's Berkley Center for Entrepreneurship, serving 1,100+ startup teams per year with grounded, citation-backed answers, then hardened it to production grade.\n- Designed the full pipeline: web scraping, semantic chunking, FAISS vector search, query expansion, and streamed citation-backed responses (FastAPI + React)\n- Built a Postgres + pgvector semantic cache: 55% hit rate, 41x faster cached responses, 98% lower cost per cache hit\n- Hardened for production: grew the test suite from 33 to 207 backend tests, re-architected natively async end to end, and added Redis-backed rate limiting, OWASP-informed guardrails, and self-healing database pools\n- Leading original research to define the first structured methodology for building AI-native startups, and turning it into an AI advising tool for founders",
+      "description": "Building AI tools and leading research for NYU Stern’s entrepreneurship center.\n- Built a grounded, citation-first AI support assistant and engineered it to a production standard (fully async, Redis-backed rate limiting, containerized, 5 required CI jobs, 558 backend and 21 frontend tests); deployment pending university IT review\n- On a 40-question paraphrase benchmark, its Postgres + pgvector semantic cache returned cached answers ~41x faster than a cold miss at ~98% lower cost per hit\n- Leading the Center’s research on how AI-native startups are built: 18 case studies (12 successes, 6 matched failures), each fact-checked against primary sources by a separate verifier agent, synthesized into a v0.1 working paper; greenlit for publication under the Center’s name\n- Chief editor and writer of Leverage, the Center’s newsletter on how founders build with AI\n- Built Claude plugin kits for the Center’s AI Build Lab for Founders sessions (November to December 2026)",
       "companyImage": "https://rgjbldklvuetedpmkhwy.supabase.co/storage/v1/object/public/Portfolio-assets/uploads/1772226635599-images.png"
     },
     {
@@ -49,7 +49,7 @@
       "location": "Manhattan, New York, United States",
       "startDate": "Sept 2025",
       "endDate": "Feb 2026",
-      "description": "Research assistant to Professor Michelle Greenwald, supporting cross-sector innovation research and AI-driven product strategy.\n- Co-researched and contributed to Forbes CMO Network articles on GenAI adoption, retail marketing, and founder-led brand strategy\n- Contributed to a forthcoming book on cross-sector innovation strategy\n- Led competitive evaluation of a GenAI innovation product: designed A/B testing, ran a 52-respondent blind user survey, and built the go-to-market strategy: customer profiles, segmentation of 3,000+ connections, and tiered outreach campaigns",
+      "description": "Research assistant to Professor Michelle Greenwald, supporting cross-sector innovation research and AI-driven product strategy.\n- Drafted content for published Forbes CMO Network articles on GenAI adoption, retail marketing, and founder-led brand strategy\n- Contributed to a forthcoming book on cross-sector innovation strategy\n- Led competitive evaluation of a GenAI innovation product: designed A/B testing, ran a 52-respondent blind user survey, and built the go-to-market strategy: customer profiles, segmentation of 3,000+ connections, and tiered outreach campaigns",
       "companyImage": "/uploads/1763842852505-sterb.png"
     },
     {
@@ -133,7 +133,7 @@
       "major": "Management of Technology",
       "relevantCoursework": "Economics and Strategy, Corporate Finance, Data Visualisation, Technology Strategy",
       "location": "New York, United States",
-      "year": "2025 – 2027 (expected)",
+      "year": "Aug 2025 – May 2027 (expected)",
       "universityLogo": "https://rgjbldklvuetedpmkhwy.supabase.co/storage/v1/object/public/Portfolio-assets/uploads/1764613465803-download__2_.png"
     },
     {

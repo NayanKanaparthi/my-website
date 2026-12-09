@@ -1,32 +1,128 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Feature-magazine design system, shared tokens.
+  White paper, ink, tomato. Archivo carries headlines and interface, Source Serif 4
+  the reading text. Every colour goes through these tokens.
+*/
 @layer base {
   :root {
-    --font-inter: 'Inter', sans-serif;
-    --font-manrope: 'Manrope', sans-serif;
-    --font-serif: 'Source Serif Pro', serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --paper: 255 255 255;      /* #FFFFFF page */
+    --sheet: 255 244 239;      /* #FFF4EF warm raised surface */
+    --ink: 19 24 43;           /* #13182B ink */
+    --muted: 59 64 88;         /* #3B4058 secondary text */
+    --faint: 92 97 120;        /* #5C6178 tertiary text */
+    --rule: 216 218 225;       /* #D8DAE1 hairlines */
+    --accent: 201 58 31;       /* #C93A1F tomato, darkened for text contrast */
+    --tomato: 236 74 44;       /* #EC4A2C fields */
+    --blush: 255 228 218;      /* #FFE4DA */
+    --highlight: 255 228 218;  /* #FFE4DA marker */
+    --danger: 180 35 24;       /* #B42318 form errors */
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    font-family: var(--font-inter);
+    font-family: var(--font-sourceserif), Georgia, serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-manrope);
-    font-weight: 600;
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  ::selection {
+    background: rgb(var(--highlight));
+    color: rgb(var(--ink));
+  }
+
+  a, button, input, textarea, select, summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 2px;
+    transition: none;
   }
 
   .serif {
-    font-family: var(--font-serif);
+    font-family: var(--font-sourceserif), Georgia, serif;
   }
 
   .mono {
-    font-family: var(--font-mono);
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+}
+
+@layer components {
+  /* Inline text link: ink with a quiet underline that turns blue. */
+  .link {
+    color: rgb(var(--ink));
+    text-decoration-line: underline;
+    text-decoration-color: rgb(var(--rule));
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: color 160ms var(--ease-out), text-decoration-color 160ms var(--ease-out);
+  }
+  .link:hover {
+    color: rgb(var(--accent));
+    text-decoration-color: rgb(var(--accent) / 0.5);
+  }
+
+  /* Ledger row: a ruled line in an index. */
+  li:has(> .ledger-row) {
+    transition: border-color 160ms var(--ease-out);
+  }
+  li:has(> .ledger-row:hover) {
+    border-bottom-color: rgb(var(--ink));
+  }
+  .ledger-row .ledger-title {
+    transition: color 160ms var(--ease-out);
+  }
+  .ledger-row:hover .ledger-title {
+    color: rgb(var(--accent));
+  }
+
+  .figure-num {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .figure-big {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 850;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* Section heading used across pages: serif, with a rule under it. */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid rgb(var(--ink));
   }
 }
 
@@ -34,7 +130,13 @@
   .text-balance {
     text-wrap: balance;
   }
-  
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
   .line-clamp-3 {
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -43,31 +145,104 @@
   }
 }
 
-/* Blog post formatting */
+/* Entrance: content is fully visible without scripting; motion only adds a lift. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 700ms var(--ease-out) both;
+  }
+  .rise-2 { animation-delay: 80ms; }
+  .rise-3 { animation-delay: 160ms; }
+  .rise-4 { animation-delay: 240ms; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Long-form reading (blog posts, case studies). */
+.prose-notebook {
+  font-family: var(--font-sourceserif), Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  color: rgb(var(--ink) / 0.9);
+}
+.prose-notebook > * + * { margin-top: 1.15em; }
+.prose-notebook h1,
+.prose-notebook h2,
+.prose-notebook h3,
+.prose-notebook h4 {
+  color: rgb(var(--ink));
+  line-height: 1.2;
+  margin-top: 2em;
+  break-after: avoid;
+}
+.prose-notebook h1 { font-size: 2rem; }
+.prose-notebook h2 { font-size: 1.625rem; }
+.prose-notebook h3 { font-size: 1.3125rem; }
+.prose-notebook h4 { font-size: 1.125rem; font-weight: 600; }
+.prose-notebook a {
+  color: rgb(var(--accent));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--accent) / 0.35);
+  text-underline-offset: 0.2em;
+}
+.prose-notebook strong { font-weight: 600; color: rgb(var(--ink)); }
+.prose-notebook ul, .prose-notebook ol { padding-left: 1.4em; }
+.prose-notebook ul { list-style: disc; }
+.prose-notebook ol { list-style: decimal; }
+.prose-notebook li + li { margin-top: 0.4em; }
+.prose-notebook li::marker { color: rgb(var(--faint)); }
+.prose-notebook blockquote {
+  border-left: 2px solid rgb(var(--ink));
+  padding-left: 1.1em;
+  font-style: italic;
+  color: rgb(var(--muted));
+}
+.prose-notebook hr { border: 0; border-top: 1px solid rgb(var(--rule)); margin: 2.5em 0; }
+.prose-notebook code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.82em;
+  background: rgb(var(--rule) / 0.6);
+  padding: 0.12em 0.36em;
+  border-radius: 3px;
+}
+.prose-notebook pre {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+  padding: 1.1em 1.25em;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.prose-notebook pre code { background: none; padding: 0; color: inherit; }
+.prose-notebook img { border-radius: 4px; border: 1px solid rgb(var(--rule)); }
+.prose-notebook table {
+  width: 100%;
+  font-family: var(--font-archivo), sans-serif;
+  font-size: 0.9rem;
+  border-collapse: collapse;
+}
+.prose-notebook th, .prose-notebook td {
+  border-bottom: 1px solid rgb(var(--rule));
+  padding: 0.55em 0.6em;
+  text-align: left;
+}
+.prose-notebook th { font-weight: 600; }
+
+/* Legacy blog formatting kept for admin preview. */
 .prose {
   max-width: 100% !important;
   column-count: 1 !important;
   column-width: auto !important;
 }
-
-.prose h1,
-.prose h2,
-.prose h3,
-.prose h4,
-.prose h5,
-.prose h6 {
-  break-after: avoid;
-  page-break-after: avoid;
-}
-
-.prose ul,
-.prose ol {
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-
-.prose p {
-  break-inside: avoid;
-  page-break-inside: avoid;
-}
-

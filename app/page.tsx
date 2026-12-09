@@ -1,221 +1,397 @@
 import Link from 'next/link'
-import FeaturedBlogs from '@/components/home/FeaturedBlogs'
-import FeaturedProjects from '@/components/home/FeaturedProjects'
-import InstitutionLogos from '@/components/home/InstitutionLogos'
-import { getHomeContent } from '@/lib/content'
+import WorkMasthead from '@/components/home/WorkMasthead'
+import { AigisScene, OrivraScene } from '@/components/home/ProductScenes'
+import { getAllPosts } from '@/lib/posts'
+import { getLatestEvent, getRecentRepos, timeAgo } from '@/lib/github'
+import { builds, highlights, products, research } from '@/lib/portfolio'
+import { getExternalWriting } from '@/lib/social'
 
-const proofPoints = [
-  { stat: '8,000+ downloads', context: 'AIGIS, open-source AI governance CLI on npm and PyPI' },
-  { stat: 'SSRN Recent Top Paper', context: 'Published research on AI infrastructure economics' },
+function monthYear(date: string) {
+  const d = new Date(date)
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+}
+
+function Smart({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  if (href.startsWith('http') || href.startsWith('mailto:'))
+    return (
+      <a href={href} className={className} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {children}
+      </a>
+    )
+  // The product microsites are separate apps, so a full page load is the honest link.
+  if (href === '/aigis' || href === '/orivra')
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    )
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  )
+}
+
+const nav = [
+  { href: '/work', label: 'Work' },
+  { href: '/aigis', label: 'AIGIS' },
+  { href: '/orivra', label: 'Orivra' },
+  { href: '/research', label: 'Research' },
+  { href: '/blogs', label: 'Writing' },
+  { href: '/about', label: 'About' },
 ]
 
 export default async function Home() {
-  const homeContent = await getHomeContent()
+  const [posts, repos, external, latest] = await Promise.all([
+    getAllPosts(),
+    getRecentRepos(4),
+    getExternalWriting(),
+    getLatestEvent(),
+  ])
+  const writing = [
+    ...posts.map((p) => ({
+      title: p.title,
+      href: `/blogs/${p.slug}`,
+      date: p.date,
+      meta: monthYear(p.date),
+      summary: p.summary || p.excerpt,
+    })),
+    ...external.map((w) => ({
+      title: w.title,
+      href: w.href,
+      date: w.date,
+      meta: `${w.source}, ${monthYear(w.date)}`,
+      summary: w.summary || '',
+    })),
+  ].sort((a, b) => +new Date(b.date) - +new Date(a.date))
+  // Lead with the newest piece published on this site; the rest follow by date.
+  const leadIndex = Math.max(0, writing.findIndex((w) => w.href.startsWith('/blogs/') && w.summary))
+  const leadEssay = writing[leadIndex]
+  const moreEssays = writing.filter((_, i) => i !== leadIndex)
+  const [leadPaper, ...morePapers] = research
+
+  // GitHub's event feed can lag its repo data; show whichever is fresher.
+  const newestRepo = repos[0]
+  const live =
+    newestRepo && (!latest || new Date(newestRepo.pushedAt) > new Date(latest.at))
+      ? { url: newestRepo.url, summary: `Updated ${newestRepo.name}`, at: newestRepo.pushedAt }
+      : latest
+
+  // The cover masthead is set in the work itself: every line here is real.
+  const coverLines = [
+    'AIGIS: governance your AI coding agent can’t skip',
+    '10,000+ downloads on npm and PyPI',
+    'Orivra: help your AI find what matters',
+    'MailWeave public beta',
+    'Took a system from early idea to production at a Fortune 500 company',
+    'An AI-native entrepreneurship ecosystem at NYU',
+    'Discover, Build, Launch',
+    '558 backend tests',
+    '18 case studies',
+    'Write the tests and evals first',
+    'MITRE ATLAS',
+    'NIST AI RMF',
+    'OWASP Top 10 for LLMs',
+    'ISO/IEC 42001',
+    ...builds.map((b) => b.title),
+    ...builds.filter((b) => b.figure).map((b) => `${b.title}: ${b.figure}`),
+    ...research.map((r) => r.title),
+    ...posts.slice(0, 8).map((p) => p.title),
+    ...repos.map((r) => `github.com/NayanKanaparthi/${r.name}`),
+  ]
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative max-w-6xl mx-auto px-6 sm:px-8 pt-32 pb-16">
-        {/* Subtle background gradient */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-violet/5 to-transparent"></div>
+    <div className="mag">
 
-        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-16">
-          {homeContent.hero.image && (
-            <div className="flex-shrink-0 relative">
-              <div className="relative group">
-                {/* Glow effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-violet/30 via-violet/10 to-transparent rounded-full blur-2xl group-hover:blur-3xl transition-all duration-500"></div>
-                {/* Image with border */}
-                <div className="relative bg-white p-1 rounded-full shadow-2xl">
-                  <img
-                    src={homeContent.hero.image}
-                    alt="Nayan Kanaparthi"
-                    className="w-48 h-48 lg:w-56 lg:h-56 rounded-full object-cover"
-                  />
-                </div>
+      {/* Cover */}
+      <header className="cover cover-v2" id="top">
+        <div className="wrap cover-inner">
+          <div className="topbar">
+            <Link className="logo" href="/">
+              Nayan Kanaparthi
+            </Link>
+            <nav className="nav" aria-label="Primary">
+              {nav.map((n) => (
+                <Smart key={n.href} href={n.href}>
+                  {n.label}
+                </Smart>
+              ))}
+            </nav>
+          </div>
+          <div className="folio">
+            <span>Products, research and writing on AI</span>
+            <span>New York, winter 2026</span>
+          </div>
+          <h1 className="sr-only">Closing the AI gap</h1>
+          <WorkMasthead words={['CLOSING', 'THE AI GAP']} lines={coverLines} />
+          <ul className="strap" aria-label="Where the gap lives">
+            {['Infrastructure', 'Knowledge', 'Models', 'Trust', 'Adoption'].map((layer) => (
+              <li key={layer}>{layer}</li>
+            ))}
+          </ul>
+          <div className="cover-bottom">
+            <div className="cover-copy">
+              <p className="value">AI that reaches production, can be trusted and actually gets used.</p>
+              <p>
+                The AI gap is the distance between what models can do and what organizations actually get from them.
+                My work closes it across the stack: AI products and infrastructure, tools that make agents trustworthy,
+                and research on how AI is reshaping business.
+              </p>
+            </div>
+            <ul className="teasers">
+              <li>
+                <Link href="/work/avis-global-procurement-ai">
+                  <b>Idea to production</b>
+                  <span>An AI product taken from early idea to production at a Fortune 500 company.</span>
+                </Link>
+              </li>
+              <li>
+                <a href="#aigis">
+                  <b>Guardrails for coding agents</b>
+                  <span>AIGIS, open source and downloaded 10,000+ times.</span>
+                </a>
+              </li>
+              <li>
+                <a href="#orivra">
+                  <b>Answers with evidence</b>
+                  <span>Orivra, so AI agents show what supports what they say.</span>
+                </a>
+              </li>
+              <li>
+                <Link href="/work/berkley-ai-native-ecosystem">
+                  <b>An AI-native ecosystem at NYU</b>
+                  <span>Founder kits, an assistant and research at NYU Stern’s Berkley Center for Entrepreneurship.</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <div>
+
+        {/* On the record */}
+        <section className="record" id="record" aria-labelledby="rec-h">
+          <div className="wrap">
+            <div className="opener">
+              <div className="folio">
+                <span>Nayan Kanaparthi</span>
+                <span>Selected outcomes</span>
+              </div>
+              <div className="opener-row">
+                <h2 id="rec-h">Impact</h2>
               </div>
             </div>
-          )}
-          <div className="flex-1 text-center lg:text-left">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold text-navy mb-6 text-balance leading-[1.1] tracking-tight">
-              {homeContent.hero.title}
-            </h1>
-            <p className="text-lg md:text-xl text-navy/70 leading-relaxed max-w-2xl mx-auto lg:mx-0 serif mb-8">
-              {homeContent.hero.subtitle}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2 bg-navy text-white px-6 py-3 rounded-lg font-medium hover:bg-navy/90 transition-colors"
-              >
-                View my work
-                <span>→</span>
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border border-navy/20 text-navy px-6 py-3 rounded-lg font-medium hover:border-violet hover:text-violet transition-colors"
-              >
-                Get in touch
-              </Link>
+            <div className="rec-grid">
+              {highlights.map((h) => (
+                <article key={h.lead} className={`rec ${h.size === 'lead' ? 'lead' : h.size === 'wide' ? 'nyu' : 'sm'}`}>
+                  <Smart href={h.href || '#'} className="rec-link">
+                    {h.figure && <span className="fig">{h.figure}</span>}
+                    <h3>{h.lead}</h3>
+                    <p>{h.body}</p>
+                  </Smart>
+                </article>
+              ))}
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center lg:justify-start gap-2 text-sm text-navy/50 hover:text-violet transition-colors"
+          </div>
+        </section>
+
+        {/* Product spreads */}
+        {products.map((p, i) => {
+          const dark = i % 2 === 0
+          return (
+            <section
+              key={p.slug}
+              className={`spread ${dark ? 'aigis on-dark' : 'orivra'}`}
+              id={p.slug}
+              aria-labelledby={`${p.slug}-h`}
             >
-              <span className="w-2 h-2 bg-violet rounded-full animate-pulse"></span>
-              <span>Open to collaborations & new opportunities</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+              <div className="wrap">
+                <div className="folio" style={{ paddingTop: 28 }}>
+                  <span>Products</span>
+                  <span>
+                    {p.name}, {p.status.toLowerCase()}
+                  </span>
+                </div>
+                <p className="wordmark sans" aria-hidden="true">
+                  {p.name}
+                </p>
+                <div className="spread-grid">
+                  <div className="pitch">
+                    <h3 id={`${p.slug}-h`}>{p.tagline}</h3>
+                    <p>{p.summary}</p>
+                    <div className="facts">
+                      {p.facts.map((f) => (
+                        <div key={f.value}>
+                          <b>{f.value}</b>
+                          {f.label}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="links">
+                      <a className="primary" href={p.href}>
+                        <span>Visit {p.name}</span>
+                      </a>
+                      {p.repo && (
+                        <a href={p.repo} target="_blank" rel="noopener noreferrer">
+                          <span>Source on GitHub</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <div className="plates scene-wrap">{p.slug === 'aigis' ? <AigisScene /> : <OrivraScene />}</div>
+                </div>
+              </div>
+            </section>
+          )
+        })}
 
-      {/* Proof Bar */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-8 pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-navy/10 py-8">
-          {proofPoints.map((point) => (
-            <div key={point.stat} className="text-center lg:text-left">
-              <div className="text-xl font-semibold text-navy mb-1">{point.stat}</div>
-              <div className="text-sm text-navy/60 leading-snug">{point.context}</div>
+        {/* Builds */}
+        <section className="builds" id="builds" aria-labelledby="builds-h">
+          <div className="wrap">
+            <div className="opener">
+              <div className="folio">
+                <span>Nayan Kanaparthi</span>
+                <span>Index</span>
+              </div>
+              <div className="opener-row">
+                <h2 id="builds-h">Selected builds</h2>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Featured Projects */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 py-20">
-        <div className="flex items-center justify-between mb-12">
-          <div>
-            <h2 className="text-3xl font-semibold text-navy mb-3">Open Source & Builds</h2>
-            <p className="text-navy/60 text-lg">Selected projects, tools, and research systems</p>
+            <ul className="index">
+              {builds.map((b) => (
+                <li key={b.title}>
+                  <Smart href={b.href}>
+                    <span className="nm">{b.title}</span>
+                    <span className="kd">{b.kind}</span>
+                    <span className="ds">
+                      {b.summary}
+                      {b.figure && <strong className="fg"> {b.figure}.</strong>}
+                    </span>
+                  </Smart>
+                </li>
+              ))}
+            </ul>
+            <p className="more">
+              <Link href="/work">All work, case studies and projects</Link>
+            </p>
           </div>
-          <Link
-            href="/projects"
-            className="hidden md:flex items-center gap-2 text-violet hover:text-violet/80 transition-colors text-sm font-medium group"
-          >
-            More
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </Link>
-        </div>
-        <FeaturedProjects />
-        <div className="mt-8 md:hidden text-center">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-violet hover:text-violet/80 transition-colors text-sm font-medium"
-          >
-            More
-            <span>→</span>
-          </Link>
-        </div>
-      </section>
+        </section>
 
-      {/* Research */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 py-20 border-t border-navy/10">
-        <div className="flex items-center justify-between mb-12">
-          <div>
-            <h2 className="text-3xl font-semibold text-navy mb-3">Research</h2>
-            <p className="text-navy/60 text-lg">Published work on AI infrastructure economics and AI adoption</p>
+        {/* Research */}
+        <section className="research" id="research" aria-labelledby="res-h">
+          <div className="wrap">
+            <div className="opener">
+              <div className="folio">
+                <span>Nayan Kanaparthi</span>
+                <span>Research</span>
+              </div>
+              <div className="opener-row">
+                <h2 id="res-h">Research</h2>
+              </div>
+            </div>
+            <div className="papers">
+              <article className="paper lead">
+                <h3>
+                  <Smart href={leadPaper.href}>{leadPaper.title}</Smart>
+                </h3>
+                <p className="summary">{leadPaper.summary}</p>
+                <p className="meta">
+                  SSRN, {leadPaper.year}. <mark>Recent Top Paper</mark>
+                </p>
+              </article>
+              <div className="paper-stack">
+                {morePapers.map((r) => (
+                  <article className="paper" key={r.title}>
+                    <h3>
+                      <Smart href={r.href}>{r.title}</Smart>
+                    </h3>
+                    <p className="meta">
+                      {r.venue}, {r.year}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
-          <Link
-            href="/research"
-            className="hidden md:flex items-center gap-2 text-violet hover:text-violet/80 transition-colors text-sm font-medium group"
-          >
-            More
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <a
-            href="https://papers.ssrn.com/abstract=5694302"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white rounded-lg border border-navy/10 hover:border-violet/30 hover:shadow-lg transition-all duration-300 group p-8 block"
-          >
-            <p className="text-xs font-medium text-violet uppercase tracking-wider mb-3">SSRN Recent Top Paper · ~1,461 reads</p>
-            <h3 className="text-xl font-semibold text-navy mb-3 group-hover:text-violet transition-colors">
-              Reflexive Demand in the AI Infrastructure Boom (2022–2025)
-            </h3>
-            <p className="text-navy/70 leading-relaxed serif text-sm">
-              Is the AI buildout real demand or a reflexive, vendor-financed cycle? A financial analysis of
-              CapEx, backlogs, and credit across Nvidia, Oracle, Microsoft, Amazon, and Google.
-            </p>
-          </a>
-          <a
-            href="https://ssrn.com/abstract=6404938"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white rounded-lg border border-navy/10 hover:border-violet/30 hover:shadow-lg transition-all duration-300 group p-8 block"
-          >
-            <p className="text-xs font-medium text-violet uppercase tracking-wider mb-3">SSRN · New York University</p>
-            <h3 className="text-xl font-semibold text-navy mb-3 group-hover:text-violet transition-colors">
-              The Adoption and Human Systems Layer: AI Agents as Organizational Members
-            </h3>
-            <p className="text-navy/70 leading-relaxed serif text-sm">
-              Why AI adoption is a behavioral problem with a technology component: failure modes, governance,
-              and a 90-day roadmap for putting AI agents to work inside real teams.
-            </p>
-          </a>
-          <Link
-            href="/research"
-            className="bg-white rounded-lg border border-navy/10 hover:border-violet/30 hover:shadow-lg transition-all duration-300 group p-8 block"
-          >
-            <p className="text-xs font-medium text-violet uppercase tracking-wider mb-3">In Progress · Berkley Center for Entrepreneurship, NYU</p>
-            <h3 className="text-xl font-semibold text-navy mb-3 group-hover:text-violet transition-colors">
-              A Structured Methodology for AI-Native Entrepreneurship
-            </h3>
-            <p className="text-navy/70 leading-relaxed serif text-sm">
-              Original research defining the first ordered, empirically grounded method for building
-              AI-native startups, built from deep case studies of companies like Cursor, Perplexity, and
-              Replit, and turning it into an AI advising tool for founders.
-            </p>
-          </Link>
-          <Link
-            href="/research"
-            className="bg-white rounded-lg border border-navy/10 hover:border-violet/30 hover:shadow-lg transition-all duration-300 group p-8 block"
-          >
-            <p className="text-xs font-medium text-violet uppercase tracking-wider mb-3">Independent Study · Mechanistic Interpretability</p>
-            <h3 className="text-xl font-semibold text-navy mb-3 group-hover:text-violet transition-colors">
-              ADHD-Attention LLM: Can Loosening Attention Make Models More Creative?
-            </h3>
-            <p className="text-navy/70 leading-relaxed serif text-sm">
-              Tested three attention interventions on Qwen 2.5 to probe whether loosening attention increases
-              LLM creativity. A clean negative result with mechanistic failure analysis, written up as
-              &quot;I Tried to Give an LLM ADHD.&quot;
-            </p>
-          </Link>
-        </div>
-      </section>
+        </section>
 
-      {/* Institution Logos */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 py-20 border-t border-navy/10">
-        <InstitutionLogos />
-      </section>
+        {/* Writing */}
+        {leadEssay && (
+          <section className="writing" id="writing" aria-labelledby="wr-h">
+            <div className="wrap">
+              <div className="opener">
+                <div className="folio">
+                  <span>Nayan Kanaparthi</span>
+                  <span>Writing</span>
+                </div>
+                <div className="opener-row">
+                  <h2 id="wr-h">Writing</h2>
+                </div>
+              </div>
+              <div className="essays">
+                <article className="essay-lead">
+                  <Smart href={leadEssay.href}>
+                    <h3>{leadEssay.title}</h3>
+                    {leadEssay.summary && <p>{leadEssay.summary}</p>}
+                    <span className="date">{leadEssay.meta}</span>
+                  </Smart>
+                </article>
+                <ul className="essay-list">
+                  {moreEssays.slice(0, 5).map((e) => (
+                    <li key={e.href}>
+                      <Smart href={e.href}>
+                        <span className="t">{e.title}</span>
+                        <span className="date">{e.meta}</span>
+                      </Smart>
+                    </li>
+                  ))}
+                  <li>
+                    <Link href="/blogs">
+                      <span className="t all">All writing</span>
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
 
-      {/* Writing */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 py-20 border-t border-navy/10">
-        <div className="flex items-center justify-between mb-12">
-          <div>
-            <h2 className="text-3xl font-semibold text-navy mb-3">Writing</h2>
-            <p className="text-navy/60 text-lg">Essays on AI systems, strategy, and quantitative thinking</p>
-          </div>
-          <Link
-            href="/blogs"
-            className="hidden md:flex items-center gap-2 text-violet hover:text-violet/80 transition-colors text-sm font-medium group"
-          >
-            More
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </Link>
-        </div>
-        <FeaturedBlogs />
-        <div className="mt-8 md:hidden text-center">
-          <Link
-            href="/blogs"
-            className="inline-flex items-center gap-2 text-violet hover:text-violet/80 transition-colors text-sm font-medium"
-          >
-            More
-            <span>→</span>
-          </Link>
-        </div>
-      </section>
+        {/* GitHub */}
+        {repos.length > 0 && (
+          <section className="lately" aria-labelledby="gh-h">
+            <div className="wrap">
+              <div className="lately-head">
+                <h2 id="gh-h">Lately on GitHub</h2>
+                {live && (
+                  <a className="live" href={live.url} target="_blank" rel="noopener noreferrer">
+                    <span className="pulse" aria-hidden="true" />
+                    {live.summary}, {timeAgo(live.at)}
+                  </a>
+                )}
+                <a href="https://github.com/NayanKanaparthi" target="_blank" rel="noopener noreferrer">
+                  All repositories
+                </a>
+              </div>
+              <ul className="repos">
+                {repos.map((r) => (
+                  <li key={r.name}>
+                    <a href={r.url} target="_blank" rel="noopener noreferrer">
+                      <span className="rn">{r.name}</span>
+                      <span className="rd">{r.description}</span>
+                      <span className="rm">
+                        Updated {timeAgo(r.pushedAt)}
+                        {r.language ? `, ${r.language}` : ''}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   )
 }

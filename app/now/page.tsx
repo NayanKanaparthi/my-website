@@ -1,45 +1,66 @@
+import type { Metadata } from 'next'
+import PageHeader from '@/components/work/PageHeader'
+import IndexRow from '@/components/work/IndexRow'
+
+export const metadata: Metadata = {
+  title: 'Now',
+  description: 'What Nayan Kanaparthi is working on right now.',
+}
+
+// Update this date by hand whenever the list changes. It is never generated.
+const updated = 'December 2026'
+
+const now = [
+  {
+    title: 'Orivra public beta',
+    body: 'Supporting the public beta of Orivra, which helps AI agents find the evidence behind an answer and say what they left out. Gmail works today. Drive and Slack connectors are designed, not built yet.',
+    href: '/orivra',
+  },
+  {
+    title: 'AIGIS v3.1',
+    body: 'Shipped offline MITRE ATLAS threat modeling that the coding agent runs on its own, plus Codex support.',
+    href: 'https://github.com/NayanKanaparthi/aigis',
+  },
+  {
+    title: 'Research at the Berkley Center',
+    body: 'Leading the Center’s research on how AI-native startups are built, eighteen case studies so far, and editing Leverage, its newsletter on how founders build with AI.',
+    href: '/research',
+  },
+  {
+    title: 'AI Build Lab for Founders',
+    body: 'Building Claude plugin kits for the Center’s AI Build Lab for Founders.',
+  },
+  {
+    title: 'Avis Budget Group',
+    body: 'AI Solutions and Enablement Intern through December 2026, building enterprise AI applications and helping teams use AI effectively.',
+  },
+]
+
 export default function NowPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 sm:px-8 py-16">
-      <div className="mb-12">
-        <h1 className="text-4xl md:text-5xl font-semibold text-navy mb-4">Now</h1>
-        <p className="text-navy/60 text-sm mb-8">
-          This is a <a href="https://nownownow.com/about" className="text-violet hover:underline">now page</a>. 
-          Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-        </p>
-      </div>
-
-      <div className="space-y-6 text-navy/70 leading-relaxed serif">
-        <section>
-          <h2 className="text-xl font-semibold text-navy mb-3">Currently</h2>
-          <ul className="space-y-2 list-disc list-inside">
-            <li>AI Solutions and Enablement Intern at Avis Budget Group, building enterprise AI applications and helping teams use AI effectively</li>
-            <li>Leading research at NYU&apos;s Berkley Center for Entrepreneurship to define a structured methodology for AI-native entrepreneurship</li>
-            <li>Building production AI tools for the Goldman Sachs Black in Business program at NYU Stern</li>
-            <li>Writing about AI systems, strategy, and quantitative thinking</li>
+    <div className="mag">
+      <div className="wrap page">
+        <PageHeader
+          title="Now"
+          section={`Updated ${updated}, New York`}
+        />
+        <section className="sec first" aria-label="What I am doing now">
+          <ul className="index two">
+            {now.map((item) => (
+              <IndexRow key={item.title} href={item.href} name={item.title}>
+                {item.body}
+              </IndexRow>
+            ))}
           </ul>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-semibold text-navy mb-3">Focus Areas</h2>
-          <ul className="space-y-2 list-disc list-inside">
-            <li>Production AI systems (RAG, agentic workflows, inference optimization) and what it takes for organizations to actually adopt them</li>
-            <li>AI infrastructure economics and enterprise AI governance</li>
-            <li>Quantitative risk modeling and portfolio analytics</li>
-          </ul>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-semibold text-navy mb-3">Learning</h2>
-          <ul className="space-y-2 list-disc list-inside">
-            <li>Energy constraints and grid bottlenecks shaping AI data center strategy</li>
-            <li>Kubernetes and cloud-native deployment at enterprise scale</li>
-            <li>Technology strategy: value creation vs capture, platform ecosystems, regulation as moat</li>
-          </ul>
+          <p className="more">
+            This is a{' '}
+            <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer">
+              now page
+            </a>
+            .
+          </p>
         </section>
       </div>
     </div>
   )
 }
-
-

@@ -7,17 +7,20 @@
       "Mechanistic Interpretability",
       "LLM Internals",
       "PyTorch"
-    ]
+    ],
+    "link": "https://github.com/NayanKanaparthi/adhd-attention-llm"
   },
   {
     "title": "StatArb Lab",
     "description": "A paper-trading market-neutral statistical-arbitrage rig: sector-constrained Engle-Granger cointegration pair selection, an Ornstein-Uhlenbeck half-life filter for mean-reversion speed, rolling z-score entry/exit signals, walk-forward replay with no lookahead, and a \"loser-autopsy\" module that dissects losing trades.",
-    "status": "Active",
+    "status": "Archived",
     "tags": [
       "Quant Finance",
       "Backtesting",
       "Python"
-    ]
+    ],
+    "archived": true,
+    "archivedNote": "Paused by Nayan on 2026-07-10 (STATE.md)."
   },
   {
     "title": "Code Review Council (Claude Skill)",
@@ -36,7 +39,8 @@
     "tags": [
       "Claude Skills",
       "Entrepreneurship"
-    ]
+    ],
+    "link": "https://github.com/NayanKanaparthi/venture-assessor-skill"
   },
   {
     "title": "Risk Lab",
@@ -46,6 +50,7 @@
       "Quant Finance",
       "Monte Carlo",
       "Streamlit"
-    ]
+    ],
+    "link": "https://github.com/NayanKanaparthi/risk-lab"
   }
 ]

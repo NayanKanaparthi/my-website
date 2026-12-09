@@ -15,9 +15,12 @@ export default function SiteShell({
   if (pathname === '/orivra' || pathname.startsWith('/orivra/'))
     return <>{children}</>
 
+  // The homepage cover carries its own masthead navigation.
+  const isHome = pathname === '/'
+
   return (
     <>
-      <Navigation />
+      {!isHome && <Navigation />}
       <main className="min-h-screen">{children}</main>
       {footer}
     </>

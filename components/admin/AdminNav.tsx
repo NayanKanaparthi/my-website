@@ -50,6 +50,9 @@ export default function AdminNav() {
                   <Link href="/admin/content" className="text-sm text-navy/70 hover:text-navy">
                     Content
                   </Link>
+                  <Link href="/admin/elsewhere" className="text-sm text-navy/70 hover:text-navy">
+                    Elsewhere
+                  </Link>
                   <Link href="/admin/messages" className="text-sm text-navy/70 hover:text-navy">
                     Messages
                   </Link>
