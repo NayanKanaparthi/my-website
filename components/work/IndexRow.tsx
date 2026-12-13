@@ -9,7 +9,7 @@ export function Smart({ href, className, children }: { href: string; className?:
       </a>
     )
   // The product microsites are separate apps, so a full page load is the honest link.
-  if (href === '/aigis' || href === '/orivra' || href === '/rss')
+  if (href === '/aigis' || href === '/orivra' || href === '/diorama' || href === '/rss')
     return (
       <a href={href} className={className}>
         {children}

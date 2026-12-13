@@ -20,7 +20,7 @@ function Smart({ href, className, children }: { href: string; className?: string
       </a>
     )
   // The product microsites are separate apps, so a full page load is the honest link.
-  if (href === '/aigis' || href === '/orivra')
+  if (href === '/aigis' || href === '/orivra' || href === '/diorama')
     return (
       <a href={href} className={className}>
         {children}
@@ -37,6 +37,7 @@ const nav = [
   { href: '/work', label: 'Work' },
   { href: '/aigis', label: 'AIGIS' },
   { href: '/orivra', label: 'Orivra' },
+  { href: '/diorama', label: 'Diorama' },
   { href: '/research', label: 'Research' },
   { href: '/blogs', label: 'Writing' },
   { href: '/about', label: 'About' },
@@ -90,6 +91,7 @@ export default async function Home() {
     '558 backend tests',
     '18 case studies',
     'Write the tests and evals first',
+    'Diorama: a marketing team of AI agents',
     'MITRE ATLAS',
     'NIST AI RMF',
     'OWASP Top 10 for LLMs',
@@ -200,10 +202,11 @@ export default async function Home() {
         {/* Product spreads */}
         {products.map((p, i) => {
           const dark = i % 2 === 0
+          const look = p.slug === 'diorama' ? 'diorama' : dark ? 'aigis on-dark' : 'orivra'
           return (
             <section
               key={p.slug}
-              className={`spread ${dark ? 'aigis on-dark' : 'orivra'}`}
+              className={`spread ${look}`}
               id={p.slug}
               aria-labelledby={`${p.slug}-h`}
             >
@@ -240,7 +243,26 @@ export default async function Home() {
                       )}
                     </div>
                   </div>
-                  <div className="plates scene-wrap">{p.slug === 'aigis' ? <AigisScene /> : <OrivraScene />}</div>
+                  <div className="plates scene-wrap">
+                    {p.slug === 'aigis' ? (
+                      <AigisScene />
+                    ) : p.slug === 'orivra' ? (
+                      <OrivraScene />
+                    ) : (
+                      <figure className="dio-screen">
+                        <div className="dio-label">
+                          <span>● Replay the day</span>
+                          <span>2x</span>
+                        </div>
+                        <a href={p.href} aria-label="Open Diorama">
+                          <video autoPlay muted loop playsInline preload="metadata" poster="/diorama/replay-poster.jpg" aria-label="A replay of the Diorama office during a real working day">
+                            <source src="/diorama/replay.mp4" type="video/mp4" />
+                          </video>
+                        </a>
+                        <figcaption>{p.caption}</figcaption>
+                      </figure>
+                    )}
+                  </div>
                 </div>
               </div>
             </section>
