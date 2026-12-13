@@ -66,6 +66,22 @@ export const products: Product[] = [
     facts: [{ value: 'MailWeave', label: 'the first product, for Gmail. In public beta since September 2026.' }],
     accent: '#E8572A',
   },
+  {
+    slug: 'diorama',
+    name: 'Diorama',
+    tagline: 'A team of AI agents that markets my work.',
+    summary:
+      'Eighteen named agent roles across strategy, writing, review, design, film, outreach, engineering and platform. A planner splits each goal, cheap models draft in parallel, one judge picks, code checks every fact, a reviewer agent signs off, and nothing goes out without my signed click. It learns my preferences without retraining.',
+    status: 'Running',
+    href: '/diorama',
+    image: '/diorama/office.webp',
+    caption: 'The Diorama office, replaying a real working day from the team’s log at double speed.',
+    facts: [
+      { value: 'Live office', label: 'a pixel office that replays every move from the team’s log.' },
+      { value: 'Your click', label: 'the only thing that ships a post. The agents never post or send.' },
+    ],
+    accent: '#F2B705',
+  },
 ]
 
 export interface Highlight {
@@ -129,6 +145,16 @@ export interface Build {
 }
 
 export const builds: Build[] = [
+  {
+    kind: 'Multi-agent system',
+    title: 'Diorama',
+    summary:
+      'A team of AI agents that markets my own work. A planner splits each goal, cheap helper models draft, one judge picks, code checks every fact, a reviewer agent signs off, and nothing goes out without my signed click. It learns my preferences from feedback without retraining, and a live pixel office replays every move.',
+    context: 'Personal project',
+    year: '2026',
+    href: '/diorama',
+    tags: ['Multi-agent', 'LangGraph', 'Memory', 'Evals'],
+  },
   {
     kind: 'Claude plugins',
     title: 'Founder kits for the AI Build Lab',

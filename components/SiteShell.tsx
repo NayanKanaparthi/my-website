@@ -12,7 +12,7 @@ export default function SiteShell({
   footer: React.ReactNode
 }) {
   const pathname = usePathname()
-  if (pathname === '/orivra' || pathname.startsWith('/orivra/'))
+  if (pathname === '/orivra' || pathname.startsWith('/orivra/') || pathname === '/diorama' || pathname.startsWith('/diorama/'))
     return <>{children}</>
 
   // The homepage cover carries its own masthead navigation.

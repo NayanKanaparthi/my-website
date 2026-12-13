@@ -13,6 +13,7 @@ const site = [
   { label: 'Work', href: '/work' },
   { label: 'AIGIS', href: '/aigis', hard: true },
   { label: 'Orivra', href: '/orivra', hard: true },
+  { label: 'Diorama', href: '/diorama', hard: true },
   { label: 'Research', href: '/research' },
   { label: 'Writing', href: '/blogs' },
   { label: 'Now', href: '/now' },

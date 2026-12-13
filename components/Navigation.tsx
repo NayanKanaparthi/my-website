@@ -9,6 +9,7 @@ const navItems = [
   { href: '/work', label: 'Work', match: ['/work', '/projects', '/experiments', '/ventures', '/talks'] },
   { href: '/aigis', label: 'AIGIS', hard: true, match: [] as string[] },
   { href: '/orivra', label: 'Orivra', hard: true, match: [] as string[] },
+  { href: '/diorama', label: 'Diorama', hard: true, match: [] as string[] },
   { href: '/research', label: 'Research', match: ['/research'] },
   { href: '/blogs', label: 'Writing', match: ['/blogs', '/writing'] },
   { href: '/about', label: 'About', match: ['/about', '/now', '/contact'] },
